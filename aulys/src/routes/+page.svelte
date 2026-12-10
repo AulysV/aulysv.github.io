@@ -4,6 +4,9 @@
   import * as skinview3d from "skinview3d";
   import skin from "$lib/images/skin.png";
 
+  import velo from "$lib/images/velo.jpg";
+  import velo2 from "$lib/images/velo2.jpg";
+
   let greeting = "Bonjour";
   const currentHour = new Date().getHours();
 
@@ -70,23 +73,23 @@
         <p class="card-label">Programme</p>
         <h3>General engineering</h3>
         <p>
-          Fourth year of a five-year master's-level programme at Mines of Albi,
-          in the south of France.
+          I am on my fourth year of a five-year master's-level programme at
+          Mines of Albi, in the south of France.
         </p>
         <p>
-          My two years of preparation class (prépa) in fundamental science,
-          combined with the engineering school curriculum, have provided me with
-          a solid foundation in mathematics, physics, mechanics, and computer
-          science.
+          My two years of preparation class (prépa, bachelors level) in
+          fundamental science, combined with the engineering school curriculum,
+          have provided me with a solid foundation in mathematics, physics,
+          mechanics, and computer science.
         </p>
       </article>
       <article class="subcard card rounded-box">
         <p class="card-label">Focus</p>
         <h3>Data science & mechanics</h3>
         <p>
-          During my 4th of egineering school, and especially during my exchnage
-          semester at IIT Madras (India), I have been focusing on data science,
-          machine learning, and mechanics.
+          During my 4th year of engineering school, and especially during my
+          exchange semester at IIT Madras (India), I have been focusing on data
+          science, machine learning, and mechanics.
         </p>
         <p>
           Courses in Machine Learning and Finite Element Analysis at IIT Madras
@@ -95,9 +98,25 @@
         </p>
       </article>
       <article class="subcard card rounded-box">
-        <p class="card-label">Courses & specialisation</p>
-        <h3>To be detailed</h3>
-        <p>Add the courses, options and topics you want to highlight here.</p>
+        <p class="card-label">Courses</p>
+        <h3>IIT Madras, August–December 2026</h3>
+        <p>
+          Machine Learning (PCA, clustering, regression, classification), Finite
+          Element Analysis (Abaqus, MATLAB, Python), General Astrophysics (for
+          personnal fun), and Indian Knowledge Systems leadership.
+        </p>
+        <h3>IMT Mines Albi, 2025–2028</h3>
+        <p>
+          General engineering: mechanics, thermodynamics, chemistry, numerical
+          computing, production and project management, and innovation. Parallel
+          physics courses at University cover optics, relativistic mechanics,
+          plasma physics, electronics, filtering, and C language.
+        </p>
+        <h3>Preparatory Class, 2023–2025</h3>
+        <p>
+          Intensive training in mathematics and physical modeling, developing
+          rigor, reasoning, perseverance, and resilience.
+        </p>
       </article>
     </div>
   </section>
@@ -111,54 +130,62 @@
         <p class="card-label">Research project</p>
         <h3>TIPE</h3>
         <p>
-          A dedicated page for the project, with its subject, approach and
-          supporting material.
+          TIPE stands for "Travail d'initiative personnelle encadré". It is a
+          preparation class oral exam based on a research project.
+        </p>
+        <p>
+          I chose to pursue mine on the analog solving of ordinary differential
+          equations, using electronic circuits (and LEGOs).
         </p>
         <a class="link link-primary card-link" href="/tipe">
-          Visit the TIPE page <i
-            class="fa-solid fa-arrow-up-right-from-square"
-            aria-hidden="true"
-          ></i>
+          Visit the TIPE page
         </a>
       </article>
 
       <article class="subcard project-card card rounded-box">
-        <p class="card-label">Machine learning · From scratch</p>
+        <p class="card-label">Machine learning</p>
         <h3>Spam filter</h3>
         <p>
-          A spam filter built from scratch. Add the methodology, evaluation
-          setup and measured results here.
+          As a last assignment for the Machine Learning course at IIT Madras, I
+          trained two simple algorithms (Perceptron and Naive Bayes) written
+          from scratch in Python, to classify mails as spam or non-spam.
         </p>
-        <div class="result-placeholder">
-          <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
-          <span>Results and metrics to be added</span>
-        </div>
-        <span class="muted-link">GitHub repository link to add</span>
+        <p>
+          On the test dataset, Perceptron had 98.85% accuracy and Bayes 97.04%.
+        </p>
+        <a
+          class="link link-primary card-link"
+          href="https://github.com/AulysV/spam"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"
+          ></i> Visit the GitHub
+        </a>
       </article>
 
       <article class="subcard project-card card rounded-box">
         <p class="card-label">Web development</p>
         <h3>This website</h3>
         <p>
-          A personal website built with SvelteKit, with interactive pages and a
-          responsive layout.
+          A personal website built with Svelte (JS framework), with interactive
+          pages and a responsive layout.
         </p>
+        <p>This project started as a draft to explore web development.</p>
         <a
           class="link link-primary card-link"
           href="https://github.com/AulysV/aulysv.github.io"
           target="_blank"
           rel="noopener noreferrer"
         >
-          View source on GitHub <i
-            class="fa-solid fa-arrow-up-right-from-square"
-            aria-hidden="true"
-          ></i>
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"
+          ></i> Visit the GitHub
         </a>
       </article>
 
       <article class="subcard project-card in-progress card rounded-box">
         <p class="card-label">Work in progress</p>
-        <h3>Remaining useful life prediction</h3>
+        <h3>NASA's CMAPSS data</h3>
         <p>
           Exploring NASA's CMAPSS simulated turbofan-engine data to predict
           remaining useful life from sensor readings.
@@ -178,7 +205,7 @@
     </div>
   </section>
 
-  <section id="background" class="panel card rounded-box">
+  <!-- <section id="background" class="panel card rounded-box">
     <div class="section-heading">
       <h2><span aria-hidden="true">🧭</span> Background</h2>
     </div>
@@ -190,9 +217,9 @@
           <i class="fa-solid fa-circle-dot"></i>
         </div>
         <div class="timeline-start mb-8 md:text-end">
-          <p class="card-label">Exchange semester</p>
+          <p class="card-label">2026 - Exchange semester</p>
           <h3>Indian Institute of Technology Madras</h3>
-          <p>India · Dates and details to be added</p>
+          <p></p>
         </div>
         <hr />
       </li>
@@ -202,7 +229,7 @@
           <i class="fa-solid fa-circle-dot"></i>
         </div>
         <div class="timeline-end mb-8">
-          <p class="card-label">Engineering school</p>
+          <p class="card-label">2025 to 2028 - Engineering school</p>
           <h3>Mines Albi</h3>
           <p>General engineering · Dates and details to be added</p>
         </div>
@@ -214,7 +241,7 @@
           <i class="fa-solid fa-circle-dot"></i>
         </div>
         <div class="timeline-start mb-8 md:text-end">
-          <p class="card-label">Preparatory classes</p>
+          <p class="card-label">2022 to 2024 - Preparatory classes</p>
           <h3>Classe préparatoire</h3>
           <p>School, track and dates to be added</p>
         </div>
@@ -226,13 +253,13 @@
           <i class="fa-solid fa-circle-dot"></i>
         </div>
         <div class="timeline-end mb-8">
-          <p class="card-label">Other experiences</p>
+          <p class="card-label">2010 to 2021 - School</p>
           <h3>Experiences & activities</h3>
           <p>Add internships, work experience and other milestones here.</p>
         </div>
       </li>
     </ul>
-  </section>
+  </section> -->
 
   <section id="skills" class="panel card rounded-box">
     <div class="section-heading">
@@ -242,32 +269,60 @@
       <article class="subcard card rounded-box">
         <p class="card-label">Engineering & computing</p>
         <h3>Technical skills</h3>
-        <div class="tag-list">
-          <span class="badge badge-outline">Data science</span>
-          <span class="badge badge-outline">Applied machine learning</span>
-          <span class="badge badge-outline">Numerical modelling</span>
-          <span class="badge badge-outline">Mechanics</span>
-          <span class="badge badge-outline">Electronics & instrumentation</span>
-          <span class="badge badge-outline">Web development</span>
-        </div>
-        <p class="small-note">Add tools, languages and proficiency levels.</p>
+        <ul class="technical-skills">
+          <li class="technical-skill-row">
+            Data & computing
+            <div class="skill-tags">
+              <span>Python</span><span>NumPy</span><span>SciPy</span>
+              <span>Matplotlib</span><span>MATLAB</span><span>SQL</span>
+              <span>Finite element analysis</span><span>Abaqus</span>
+            </div>
+          </li>
+          <li class="technical-skill-row">
+            Engineering & development
+            <div class="skill-tags">
+              <span>C</span><span>HTML</span><span>CSS</span><span
+                >JavaScript</span
+              >
+              <span>Git/GitHub</span><span>Linux</span><span>Bash</span>
+              <span>SSH</span><span>Docker</span><span>Red Hat</span>
+              <span>Debian</span>
+            </div>
+          </li>
+          <li class="technical-skill-row">
+            Writing & tools
+            <div class="skill-tags">
+              <span>Typst</span><span>Markdown</span><span>LaTeX</span>
+              <span>VS Code</span>
+            </div>
+          </li>
+          <li class="technical-skill-row">
+            Design & creation
+            <div class="skill-tags">
+              <span>3D modeling</span><span>Blender</span>
+              <span>Music notation & editing</span><span>MuseScore</span>
+              <span>Graphic design</span>
+            </div>
+          </li>
+        </ul>
       </article>
       <article class="subcard card rounded-box">
         <p class="card-label">Communication</p>
         <h3>Languages</h3>
         <div class="language-list">
           <div>
-            <span>French</span><span class="level-placeholder"
-              >Level to add</span
-            >
+            <span>French</span><span class="level-placeholder">Native</span>
           </div>
           <div>
-            <span>English</span><span class="level-placeholder"
-              >Level to add</span
-            >
+            <span>English</span><span class="level-placeholder">Fluent</span>
           </div>
-          <div class="language-placeholder">
-            Add other languages if relevant
+          <div>
+            <span>Tamil</span><span class="level-placeholder">Fluent</span>
+          </div>
+          <div>
+            <span>German, Arabic</span><span class="level-placeholder"
+              >Beginner</span
+            >
           </div>
         </div>
       </article>
@@ -280,8 +335,7 @@
     </div>
     <div class="bikepacking-content">
       <div class="bike-photo-placeholder">
-        <i class="fa-solid fa-bicycle" aria-hidden="true"></i>
-        <span>Bike photo</span>
+        <img src={velo} alt="A bicycle used for bikepacking" />
       </div>
       <div class="bike-details">
         <h3>Routes, rides & stories</h3>
@@ -597,6 +651,38 @@
     margin-top: 1rem;
   }
 
+  .technical-skills {
+    display: grid;
+    gap: 0.8rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .technical-skill-row {
+    display: grid;
+    grid-template-columns: minmax(9rem, 0.8fr) minmax(0, 1.5fr);
+    align-items: start;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .skill-tags span {
+    padding: 0.15rem 0.5rem;
+    border: 1px solid oklch(var(--bc) / 0.16);
+    border-radius: 9999px;
+    color: oklch(var(--bc) / 0.8);
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
   .language-list > div:not(.language-placeholder) {
     display: flex;
     justify-content: space-between;
@@ -618,20 +704,19 @@
   }
 
   .bike-photo-placeholder {
-    display: flex;
     min-height: 220px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.8rem;
-    border: 1px dashed oklch(var(--bc) / 0.3);
+    overflow: hidden;
+    border: 1px solid oklch(var(--bc) / 0.12);
     border-radius: 0.5rem;
     background: rgba(43, 43, 43, 0.2);
-    color: oklch(var(--bc) / 0.65);
   }
 
-  .bike-photo-placeholder i {
-    font-size: 3rem;
+  .bike-photo-placeholder img {
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    display: block;
+    object-fit: cover;
   }
 
   .bike-details {
@@ -748,6 +833,11 @@
     .bikepacking-content,
     .interest-grid {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .technical-skill-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.4rem;
     }
 
     .bike-photo-placeholder {
