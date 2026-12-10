@@ -649,7 +649,7 @@
     <div class="interest-grid">
       <article class="interest-card card rounded-box">
         <h3>🎵 Music</h3>
-        <p>To come</p>
+        <p>Test</p>
       </article>
       <article class="interest-card card rounded-box">
         <h3>✏️ Drawing</h3>
