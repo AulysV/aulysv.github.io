@@ -3,6 +3,7 @@
   import { onMount } from "svelte";
   import * as skinview3d from "skinview3d";
   import skin from "$lib/images/skin.png";
+  import BikepackingMap from "$lib/BikepackingMap.svelte";
 
   import velo from "$lib/images/velo.jpg";
   import velo2 from "$lib/images/velo2.jpg";
@@ -343,16 +344,7 @@
           A space for bikepacking trips, route maps, GPX tracks, photos and ride
           stats.
         </p>
-        <div class="stats-grid" aria-label="Ride statistics to add">
-          <div class="stat-card">
-            <span>Distance</span><strong>— km</strong>
-          </div>
-          <div class="stat-card">
-            <span>Elevation</span><strong>— m</strong>
-          </div>
-          <div class="stat-card"><span>Duration</span><strong>—</strong></div>
-        </div>
-        <p class="small-note">Add a GPX file or route map when ready.</p>
+        <BikepackingMap />
       </div>
     </div>
   </section>
@@ -725,34 +717,6 @@
     align-items: flex-start;
   }
 
-  .stats-grid {
-    display: grid;
-    width: 100%;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.75rem;
-    margin-top: 1.25rem;
-  }
-
-  .stat-card {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    gap: 0.35rem;
-    padding: 0.9rem;
-    border: 1px solid oklch(var(--bc) / 0.12);
-    border-radius: 0.5rem;
-    background: rgba(43, 43, 43, 0.137);
-  }
-
-  .stat-card span {
-    color: oklch(var(--bc) / 0.65);
-    font-size: 0.83rem;
-  }
-
-  .stat-card strong {
-    font-size: 1.2rem;
-  }
-
   .interest-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -844,12 +808,5 @@
       min-height: 180px;
     }
 
-    .stats-grid {
-      gap: 0.45rem;
-    }
-
-    .stat-card {
-      padding: 0.65rem;
-    }
   }
 </style>
