@@ -642,7 +642,7 @@
     </div>
   </section>
 
-  <section id="interests" class="panel card rounded-box">
+  <!-- <section id="interests" class="panel card rounded-box">
     <div class="section-heading">
       <h2><span aria-hidden="true">✨</span> Personal interests</h2>
     </div>
@@ -664,7 +664,7 @@
         <p>To come</p>
       </article>
     </div>
-  </section>
+  </section> -->
 
   <section id="music" class="panel card rounded-box">
     <div id="lb-widget" class="music-widget">
