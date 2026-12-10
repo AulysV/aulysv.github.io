@@ -228,22 +228,19 @@
 
 <footer class="footer dabg items-center bg-base-200 p-10 sm:flex-row flex-col">
   <aside>
-    <img src={aulys} alt="logoauys" class="h-20 w-20" />
-    <p>2024</p>
+    <p>2027 - Aulys VINAY</p>
   </aside>
   <aside>
-    <p>Imagine footer things here</p>
     <p>
       <a
         href="https://github.com/AulysV/aulysv.github.io"
         target="_blank"
         rel="noopener noreferrer"
-        class="link">This website's source code</a
+        class="link">GitHub of this website</a
       >
     </p>
   </aside>
   <nav>
-    <h6 class="footer-title">Lorem Ipsum</h6>
     <div class="grid grid-flow-col gap-4">
       <a
         href="https://github.com/AulysV"
@@ -254,12 +251,12 @@
         <i class="fa-brands fa-github"></i></a
       >
       <a
-        href="https://discord.com/users/637695900382134303"
+        href="https://www.linkedin.com/in/aulys-vinay-03807938a/?locale=en-US"
         class="link underline hover:text-primary text-2xl mx-2"
         target="_blank"
         rel="noopener noreferrer"
       >
-        <i class="fa-brands fa-discord"></i></a
+        <i class="fa-brands fa-linkedin"></i></a
       >
     </div>
   </nav>

@@ -1,469 +1,765 @@
 <script>
-  import PhotoSwipeLightbox from "photoswipe/lightbox";
-  import "photoswipe/style.css";
-
   import "@fortawesome/fontawesome-free/css/all.min.css";
-  import aulys from "$lib/images/napopiano.jpg";
-  import logo from "$lib/images/logo.svg";
-  import nap from "$lib/images/nap.svg";
   import { onMount } from "svelte";
-  import { gsap } from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
-  import nut from "$lib/images/nut.svg";
-
-  import img1 from "$lib/images/box/img (1).jpg";
-  import img2 from "$lib/images/box/img (2).jpg";
-  import img3 from "$lib/images/box/img (3).jpg";
-  import img4 from "$lib/images/box/img (4).jpg";
-  import img5 from "$lib/images/box/img (5).jpg";
-  import img6 from "$lib/images/box/img (6).jpg";
-  import img7 from "$lib/images/box/img (7).jpg";
-  import img8 from "$lib/images/box/img (8).jpg";
-  import img9 from "$lib/images/box/img (9).jpg";
-  import img10 from "$lib/images/box/img (10).jpg";
-  import img11 from "$lib/images/box/img (11).jpg";
-  import img12 from "$lib/images/box/img (12).jpg";
-  import img13 from "$lib/images/box/img (13).jpg";
-  import img14 from "$lib/images/box/img (14).jpg";
-
-  import img1m from "$lib/images/box/min/img (1).jpg";
-  import img2m from "$lib/images/box/min/img (2).jpg";
-  import img3m from "$lib/images/box/min/img (3).jpg";
-  import img4m from "$lib/images/box/min/img (4).jpg";
-  import img5m from "$lib/images/box/min/img (5).jpg";
-  import img6m from "$lib/images/box/min/img (6).jpg";
-  import img7m from "$lib/images/box/min/img (7).jpg";
-  import img8m from "$lib/images/box/min/img (8).jpg";
-  import img9m from "$lib/images/box/min/img (9).jpg";
-  import img10m from "$lib/images/box/min/img (10).jpg";
-  import img11m from "$lib/images/box/min/img (11).jpg";
-  import img12m from "$lib/images/box/min/img (12).jpg";
-  import img13m from "$lib/images/box/min/img (13).jpg";
-  import img14m from "$lib/images/box/min/img (14).jpg";
-
-  import miab from "$lib/images/zik/min/miab-min.jpg";
-  import hbts from "$lib/images/zik/min/hbts-min.jpg";
-  import fff from "$lib/images/zik/min/fff-min.jpg";
-  import a from "$lib/images/zik/min/a-min.jpg";
-  import pom from "$lib/images/zik/min/pom-min.jpg";
-  import thapf from "$lib/images/zik/min/thapf-min.jpg";
-  import theriddle from "$lib/images/zik/min/theriddle-min.jpg";
-  import uvd from "$lib/images/zik/min/uvd-min.jpg";
-  import ww from "$lib/images/zik/min/ww-min.jpg";
-  import rty from "$lib/images/zik/min/rty-min.jpg";
-
-  let imglist = [
-    img1,
-    img2,
-    img3,
-    img4,
-    img5,
-    img6,
-    img7,
-    img8,
-    img9,
-    img10,
-    img11,
-    img12,
-    img13,
-    img14,
-  ];
-  let imglistm = [
-    img1m,
-    img2m,
-    img3m,
-    img4m,
-    img5m,
-    img6m,
-    img7m,
-    img8m,
-    img9m,
-    img10m,
-    img11m,
-    img12m,
-    img13m,
-    img14m,
-  ];
+  import * as skinview3d from "skinview3d";
+  import skin from "$lib/images/skin.png";
 
   let greeting = "Bonjour";
-
-  const currentTime = new Date();
-  const currentHour = currentTime.getHours();
+  const currentHour = new Date().getHours();
 
   if (currentHour >= 18 || currentHour < 6) {
     greeting = "Bonsoir";
   }
 
-  // onMount(() => {
-  //   gsap.registerPlugin(ScrollTrigger);
-
-  //   gsap.from("#Nut", {
-  //     y: 200,
-  //     opacity: 0,
-  //     duration: 1,
-  //     ease: "bounce.out",
-  //     scrollTrigger: {
-  //       trigger: "#Nut",
-  //       start: "top 80%",
-  //       end: "top 50%",
-  //       toggleActions: "play none none none",
-  //     },
-  //   });
-  // });
-
-  onMount(() => {
-    const lightbox = new PhotoSwipeLightbox({
-      gallery: "#photos",
-      children: "a",
-      pswpModule: () => import("photoswipe"),
-    });
-    lightbox.init();
-  });
-
-  let musicList = [
-    {
-      cover: hbts,
-      title: "Home By The Sea",
-      artist: "Genesis",
-    },
-    {
-      cover: miab,
-      title: "Message In A Bottle",
-      artist: "The Police",
-    },
-    {
-      cover: theriddle,
-      title: "The Riddle",
-      artist: "Nik Kershaw",
-    },
-    {
-      cover: fff,
-      title: "Flesh For Fantasy",
-      artist: "Billy Idol",
-    },
-    {
-      cover: a,
-      title: "L'Aventurier",
-      artist: "Indochine",
-    },
-    {
-      cover: pom,
-      title: "Peace Of Mind",
-      artist: "Boston",
-    },
-    {
-      cover: thapf,
-      title: "The Heart Asks Pleasure First",
-      artist: "Michael Nyman",
-    },
-    {
-      cover: uvd,
-      title: "Une vie d'amour",
-      artist: "Charles Aznavour",
-    },
-    {
-      cover: ww,
-      title: "White Wedding",
-      artist: "Billy Idol",
-    },
-    {
-      cover: rty,
-      title: "Run To You",
-      artist: "Bryan Adams",
-    },
-  ];
-
-  // Skin
-
-  import * as skinview3d from "skinview3d";
-  import skin from "$lib/images/skin.png";
-
-  let skinViewer;
-
   onMount(() => {
     const canvas = document.getElementById("skin_container");
-    if (canvas instanceof HTMLCanvasElement) {
-      skinViewer = new skinview3d.SkinViewer({
-        canvas: canvas,
-        width: 400,
-        height: 400,
-        skin: skin,
-      });
+    if (!(canvas instanceof HTMLCanvasElement)) return;
 
-      // Unload(hide) the cape / elytra
-      skinViewer.loadCape(null);
+    const skinViewer = new skinview3d.SkinViewer({
+      canvas,
+      width: 400,
+      height: 400,
+      skin,
+    });
 
-      // Set the background color
-      // skinViewer.background = 0xffffff00;
-
-      // Change camera FOV
-      skinViewer.fov = 60;
-
-      // Zoom out
-      skinViewer.zoom = 0.8;
-
-      // Rotate the player
-      skinViewer.autoRotate = true;
-
-      // Apply an animation
-      skinViewer.animation = new skinview3d.IdleAnimation();
-
-      // Set the speed of the animation
-      skinViewer.animation.speed = 1;
-    }
+    skinViewer.loadCape(null);
+    skinViewer.fov = 60;
+    skinViewer.zoom = 0.8;
+    skinViewer.autoRotate = true;
+    skinViewer.animation = new skinview3d.IdleAnimation();
+    skinViewer.animation.speed = 1;
   });
 </script>
 
-<div class="blur-bg"></div>
 <div class="pat-bg"></div>
 
-<div id="hero" class="hero min-h-svh">
-  <div
-    class="hero-content flex-col lg:flex-row lg:max-w-5xl md:max-w-xl sm:max-w-md max-w-64"
-  >
-    <!-- <img
-      src={aulys}
-      class="mask mask-hexagon lg:max-w-xs mx-20 sm:max-w-52 mb-10 max-w-60"
-    /> -->
+<header id="hero" class="hero">
+  <div class="hero-content flex-col gap-8 text-center lg:flex-row lg:text-left">
+    <canvas id="skin_container" aria-label="Animated avatar"></canvas>
+    <div class="hero-copy">
+      <h1 class="font-bold">{greeting}</h1>
+      <p class="hero-lead">
+        Aulys VINAY, fourth-year engineering student at Mines of Albi, France
+      </p>
+      <p class="hero-description">
+        I am following a five-year master's-level programme in general
+        engineering, with a focus on data science and mechanics
+      </p>
+    </div>
+  </div>
+  <nav class="section-nav" aria-label="Page sections">
+    <ul class="menu menu-horizontal">
+      <li><a href="#profile">Profile</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#background">Background</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#bikepacking">Bikepacking</a></li>
+      <li><a href="#interests">Interests</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
 
-    <div class="lg:max-w-xs mx-20 sm:max-w-52 mb-10 max-w-60">
-      <div
-        style="display: flex; justify-content: center; align-items: center; height: 100%;"
-      >
-        <canvas id="skin_container"></canvas>
+<main id="boiboites">
+  <section id="profile" class="panel card rounded-box">
+    <div class="section-heading">
+      <h2><span aria-hidden="true">👤</span> Profile</h2>
+    </div>
+    <div class="profile-grid">
+      <article class="subcard card rounded-box">
+        <p class="card-label">Programme</p>
+        <h3>General engineering</h3>
+        <p>
+          Fourth year of a five-year master's-level programme at Mines of Albi,
+          in the south of France.
+        </p>
+        <p>
+          My two years of preparation class (prépa) in fundamental science,
+          combined with the engineering school curriculum, have provided me with
+          a solid foundation in mathematics, physics, mechanics, and computer
+          science.
+        </p>
+      </article>
+      <article class="subcard card rounded-box">
+        <p class="card-label">Focus</p>
+        <h3>Data science & mechanics</h3>
+        <p>
+          During my 4th of egineering school, and especially during my exchnage
+          semester at IIT Madras (India), I have been focusing on data science,
+          machine learning, and mechanics.
+        </p>
+        <p>
+          Courses in Machine Learning and Finite Element Analysis at IIT Madras
+          gave me a complementary perspective on data science and mechanics
+          compared tç what I study in France
+        </p>
+      </article>
+      <article class="subcard card rounded-box">
+        <p class="card-label">Courses & specialisation</p>
+        <h3>To be detailed</h3>
+        <p>Add the courses, options and topics you want to highlight here.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects" class="panel card rounded-box">
+    <div class="section-heading">
+      <h2><span aria-hidden="true">🛠️</span> Projects</h2>
+    </div>
+    <div class="project-grid">
+      <article class="subcard project-card card rounded-box">
+        <p class="card-label">Research project</p>
+        <h3>TIPE</h3>
+        <p>
+          A dedicated page for the project, with its subject, approach and
+          supporting material.
+        </p>
+        <a class="link link-primary card-link" href="/tipe">
+          Visit the TIPE page <i
+            class="fa-solid fa-arrow-up-right-from-square"
+            aria-hidden="true"
+          ></i>
+        </a>
+      </article>
+
+      <article class="subcard project-card card rounded-box">
+        <p class="card-label">Machine learning · From scratch</p>
+        <h3>Spam filter</h3>
+        <p>
+          A spam filter built from scratch. Add the methodology, evaluation
+          setup and measured results here.
+        </p>
+        <div class="result-placeholder">
+          <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+          <span>Results and metrics to be added</span>
+        </div>
+        <span class="muted-link">GitHub repository link to add</span>
+      </article>
+
+      <article class="subcard project-card card rounded-box">
+        <p class="card-label">Web development</p>
+        <h3>This website</h3>
+        <p>
+          A personal website built with SvelteKit, with interactive pages and a
+          responsive layout.
+        </p>
+        <a
+          class="link link-primary card-link"
+          href="https://github.com/AulysV/aulysv.github.io"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View source on GitHub <i
+            class="fa-solid fa-arrow-up-right-from-square"
+            aria-hidden="true"
+          ></i>
+        </a>
+      </article>
+
+      <article class="subcard project-card in-progress card rounded-box">
+        <p class="card-label">Work in progress</p>
+        <h3>Remaining useful life prediction</h3>
+        <p>
+          Exploring NASA's CMAPSS simulated turbofan-engine data to predict
+          remaining useful life from sensor readings.
+        </p>
+        <a
+          class="link link-primary card-link"
+          href="https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Dataset: NASA CMAPSS <i
+            class="fa-solid fa-arrow-up-right-from-square"
+            aria-hidden="true"
+          ></i>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <section id="background" class="panel card rounded-box">
+    <div class="section-heading">
+      <h2><span aria-hidden="true">🧭</span> Background</h2>
+    </div>
+    <ul
+      class="timeline timeline-snap-icon max-md:timeline-compact timeline-vertical"
+    >
+      <li>
+        <div class="timeline-middle">
+          <i class="fa-solid fa-circle-dot"></i>
+        </div>
+        <div class="timeline-start mb-8 md:text-end">
+          <p class="card-label">Exchange semester</p>
+          <h3>Indian Institute of Technology Madras</h3>
+          <p>India · Dates and details to be added</p>
+        </div>
+        <hr />
+      </li>
+      <li>
+        <hr />
+        <div class="timeline-middle">
+          <i class="fa-solid fa-circle-dot"></i>
+        </div>
+        <div class="timeline-end mb-8">
+          <p class="card-label">Engineering school</p>
+          <h3>Mines Albi</h3>
+          <p>General engineering · Dates and details to be added</p>
+        </div>
+        <hr />
+      </li>
+      <li>
+        <hr />
+        <div class="timeline-middle">
+          <i class="fa-solid fa-circle-dot"></i>
+        </div>
+        <div class="timeline-start mb-8 md:text-end">
+          <p class="card-label">Preparatory classes</p>
+          <h3>Classe préparatoire</h3>
+          <p>School, track and dates to be added</p>
+        </div>
+        <hr />
+      </li>
+      <li>
+        <hr />
+        <div class="timeline-middle">
+          <i class="fa-solid fa-circle-dot"></i>
+        </div>
+        <div class="timeline-end mb-8">
+          <p class="card-label">Other experiences</p>
+          <h3>Experiences & activities</h3>
+          <p>Add internships, work experience and other milestones here.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="skills" class="panel card rounded-box">
+    <div class="section-heading">
+      <h2><span aria-hidden="true">🧰</span> Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <article class="subcard card rounded-box">
+        <p class="card-label">Engineering & computing</p>
+        <h3>Technical skills</h3>
+        <div class="tag-list">
+          <span class="badge badge-outline">Data science</span>
+          <span class="badge badge-outline">Applied machine learning</span>
+          <span class="badge badge-outline">Numerical modelling</span>
+          <span class="badge badge-outline">Mechanics</span>
+          <span class="badge badge-outline">Electronics & instrumentation</span>
+          <span class="badge badge-outline">Web development</span>
+        </div>
+        <p class="small-note">Add tools, languages and proficiency levels.</p>
+      </article>
+      <article class="subcard card rounded-box">
+        <p class="card-label">Communication</p>
+        <h3>Languages</h3>
+        <div class="language-list">
+          <div>
+            <span>French</span><span class="level-placeholder"
+              >Level to add</span
+            >
+          </div>
+          <div>
+            <span>English</span><span class="level-placeholder"
+              >Level to add</span
+            >
+          </div>
+          <div class="language-placeholder">
+            Add other languages if relevant
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="bikepacking" class="panel card rounded-box">
+    <div class="section-heading">
+      <h2><span aria-hidden="true">🚲</span> Bikepacking</h2>
+    </div>
+    <div class="bikepacking-content">
+      <div class="bike-photo-placeholder">
+        <i class="fa-solid fa-bicycle" aria-hidden="true"></i>
+        <span>Bike photo</span>
+      </div>
+      <div class="bike-details">
+        <h3>Routes, rides & stories</h3>
+        <p>
+          A space for bikepacking trips, route maps, GPX tracks, photos and ride
+          stats.
+        </p>
+        <div class="stats-grid" aria-label="Ride statistics to add">
+          <div class="stat-card">
+            <span>Distance</span><strong>— km</strong>
+          </div>
+          <div class="stat-card">
+            <span>Elevation</span><strong>— m</strong>
+          </div>
+          <div class="stat-card"><span>Duration</span><strong>—</strong></div>
+        </div>
+        <p class="small-note">Add a GPX file or route map when ready.</p>
       </div>
     </div>
+  </section>
 
-    <div>
-      <h1 class="text-5xl lg:text-9xl font-bold">{greeting}</h1>
-      <p class="py-6 lg:text-2xl font-medium">This is Aulys VINAY's website.</p>
-      <p class="mb-4 lg:text-xl" id="description">
-        Un site d'expérimentations en dev web. Rien d'assez incroyable, pour
-        l'instant, à part la page TIPE 😎.
-      </p>
-      <a href="#div1"
-        ><button class="btn hover:btn-primary hover:text-white">
-          <i class="fa-solid fa-arrow-down text-ba"></i>Ok</button
-        >
-      </a>
+  <section id="interests" class="panel card rounded-box">
+    <div class="section-heading">
+      <h2><span aria-hidden="true">✨</span> Personal interests</h2>
     </div>
-  </div>
-</div>
+    <div class="interest-grid">
+      <article class="interest-card card rounded-box">
+        <h3>🎵 Music</h3>
+        <p>To come</p>
+      </article>
+      <article class="interest-card card rounded-box">
+        <h3>✏️ Drawing</h3>
+        <p>To come</p>
+      </article>
+      <article class="interest-card card rounded-box">
+        <h3>🌍 Travel</h3>
+        <p>To come</p>
+      </article>
+      <article class="interest-card card rounded-box">
+        <h3>📷 Photography</h3>
+        <p>To come</p>
+      </article>
+    </div>
+  </section>
 
-<div id="boiboites">
-  <div id="div1">
-    <h3 class="mb-5">🕰️ At the moment...</h3>
-    <img src={logo} alt="logo" class="h-52 md:h-44 md:m-4 lg:h-60 m-7" />
-  </div>
-
-  <div id="div2">
-    <h3>🥜 Me in a nutshell:</h3>
-    <img src={nut} alt="Nut" id="Nut" class="h-60 mt-5" />
-  </div>
-
-  <div id="div3">
-    <h3>👀 Why are you here?</h3>
-    <h3>→ To contact me</h3>
-    <p>
-      Mail : <a class="link link-primary" href="mailto:contact@aulysv.fr"
-        >contact@aulysv.fr</a
-      >
+  <section id="contact" class="panel card rounded-box">
+    <div class="section-heading">
+      <h2><span aria-hidden="true">✉️</span> Contact</h2>
+    </div>
+    <p class="contact-copy">
+      For opportunities, collaborations or just to say hello.
     </p>
-    <h3>→ No precise reason</h3>
-    <!-- <p>
-      Take a look at <a
-        class="link link-primary"
-        href="https://aulysv.fr"
-        target="_blank"
-        rel="noopener noreferrer">my notes library</a
-      >, or the
-      <a class="link link-primary" href="/tipe">TIPE page</a> (both in french 🥖)
-    </p> -->
-    <p>
-      Take a look at <a class="link link-primary" href="/tipe">TIPE page</a>!
-    </p>
-  </div>
-
-  <div id="div4">
-    <h3>🖼️ Some photos</h3>
-    <box id="photos">
-      {#each imglist as img, index}
-        <a
-          href={img}
-          data-pswp-width="800"
-          data-pswp-height="600"
-          target="_blank"
-        >
-          <img
-            src={imglistm[index]}
-            alt="img"
-            class="max-w-52 h-auto m-2 object-contain"
-          />
-        </a>
-      {/each}
-    </box>
-  </div>
-  <div id="div5">
-    <h3 class="mb-10">🎵 Lately</h3>
-    {#each musicList as music}
-      <box class="music-item">
-        <img src={music.cover} alt={music.title} class="album-cover" />
-        <span class="music-info">
-          <h4>{music.title}</h4>
-          <p>{music.artist}</p>
-        </span>
-      </box>
-    {/each}
-  </div>
-</div>
+    <a class="btn btn-primary contact-button" href="mailto:contact@aulysv.fr">
+      <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+      contact@aulysv.fr
+    </a>
+  </section>
+</main>
 
 <style>
-  #hero h1 {
-    font-family: "Outfit", "Fira Sans", "Trebuchet MS", "Lucida Sans Unicode",
-      "Lucida Grande", "Lucida Sans", Arial, sans-serif;
-    font-size: 5em;
+  #hero {
+    min-height: 100svh;
+    padding: 3rem 0 5rem;
+    position: relative;
   }
 
-  #boiboites div {
+  #hero h1 {
+    margin: 0;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.1;
+  }
+
+  .hero-content {
+    width: min(100%, 1100px);
+    box-sizing: border-box;
+    padding-inline: 1.5rem;
+  }
+
+  #skin_container {
+    display: block;
+    width: min(100%, 400px);
+    height: auto;
+  }
+
+  .hero-copy {
+    max-width: 650px;
+  }
+
+  .hero-lead {
+    margin: 1.2rem 0 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .hero-description {
+    max-width: 58ch;
+    opacity: 0.82;
+  }
+
+  .card-label {
+    margin: 0;
+    color: oklch(var(--bc) / 0.7);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .section-nav {
     display: flex;
-    flex-direction: column;
-    border-radius: 0.5em;
-    padding: 2em;
+    width: min(calc(100% - 3rem), 1400px);
+    box-sizing: border-box;
+    position: absolute;
+    bottom: 1.25rem;
+    left: 50%;
+    z-index: 1;
+    min-height: 4rem;
+    height: 4rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
     border: 3px solid rgba(0, 0, 0, 0.4);
+    border-radius: 0.6rem;
     background: rgba(43, 43, 43, 0.137);
-    backdrop-filter: blur(80px);
+    transform: translateX(-50%);
+  }
+
+  .section-nav :global(.menu) {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0;
+    margin: 0 auto;
+  }
+
+  .section-nav :global(.menu li > a) {
+    display: flex;
+    min-height: 0;
+    height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
   }
 
   #boiboites {
     display: grid;
-    margin: 2em;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    grid-column-gap: 1em;
-    grid-row-gap: 1em;
+    width: min(calc(100% - 3rem), 1400px);
+    gap: 1.15rem;
+    margin: 0 auto 3rem;
   }
 
-  #div1 {
-    grid-area: 1 / 1 / 2 / 2;
-  }
-  #div2 {
-    grid-area: 1 / 2 / 2 / 3;
-  }
-  #div3 {
-    grid-area: 1 / 3 / 2 / 6;
-  }
-  #div4 {
-    grid-area: 2 / 1 / 6 / 4;
-  }
-  #div5 {
-    grid-area: 2 / 4 / 6 / 6;
+  .panel {
+    display: block;
+    min-width: 0;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border: 3px solid rgba(0, 0, 0, 0.4);
+    border-radius: 0.6rem;
+    background: rgba(43, 43, 43, 0.137);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+    scroll-margin-top: 5rem;
   }
 
-  @media (max-width: 1300px) {
-    #boiboites {
-      grid-template-columns: repeat(2, 1fr);
-      grid-template-rows: repeat(6, minmax(150px, auto));
-    }
-
-    #div1 {
-      grid-area: 1 / 1 / 2 / 2;
-    }
-
-    #div2 {
-      grid-area: 1 / 2 / 2 / 3;
-    }
-
-    #div3 {
-      grid-area: 2 / 1 / 3 / 3;
-    }
-
-    #div4 {
-      grid-area: 3 / 1 / 4 / 2;
-    }
-
-    #div5 {
-      grid-area: 3 / 2 / 4 / 3;
-    }
-
-    #photos {
-      margin: auto;
-      display: flex;
-    }
+  .subcard,
+  .interest-card {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.5rem;
+    background: rgba(0, 0, 0, 0.12);
   }
 
-  /* @media (min-width: 600px) and (max-width: 1150px) {
-    #boiboites {
-      display: flex;
-      flex-direction: column;
-    }
-
-    #div5 boite {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 1em;
-    }
-
-    .music-item {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .album-cover {
-      width: 100%;
-      height: auto;
-      margin-bottom: 0.5em;
-    }
-
-    .music-info {
-      text-align: center;
-    }
-  } */
-
-  @media (max-width: 600px) {
-    #boiboites {
-      margin: 0.5em;
-      display: flex;
-      flex-direction: column;
-    }
-    #photos {
-      margin: auto;
-      display: flex;
-    }
+  .section-heading {
+    margin-bottom: 1rem;
   }
 
-  .music-item {
-    display: flex;
-    align-items: flex-start;
-    margin-bottom: 1em;
-  }
-
-  .album-cover {
-    width: 60px;
-    height: 60px;
-    border-radius: 8px;
-    margin-right: 1em;
-  }
-
-  .music-info h4 {
+  .section-heading h2 {
     margin: 0;
-    font-size: 1.2em;
+    font-size: 2rem;
+    font-weight: 700;
   }
 
-  .music-info p {
-    margin: 0;
-    color: #666;
+  .section-heading h2 span {
+    margin-right: 0.35rem;
+    font-size: 1.65rem;
   }
 
-  #div4 {
-    overflow-y: auto;
-  }
-  #photos {
-    max-height: 100vh;
+  .profile-grid,
+  .project-grid,
+  .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 1em;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
   }
-  #photos img {
-    border-radius: 0.5em;
+
+  .project-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .subcard {
+    min-width: 0;
+    padding: 1.25rem;
+  }
+
+  .subcard h3,
+  .interest-card h3,
+  .bike-details h3 {
+    margin: 0.3rem 0 0.65rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  .subcard p:not(.card-label),
+  .interest-card p,
+  .bike-details > p {
+    margin: 0;
+    opacity: 0.8;
+  }
+
+  .subcard p:not(.card-label) + p:not(.card-label) {
+    margin-top: 0.75rem;
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .project-card .card-label {
+    margin: 0;
+  }
+
+  .card-link {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    text-underline-offset: 0.2em;
+  }
+
+  .result-placeholder,
+  .muted-link {
+    color: oklch(var(--bc) / 0.65);
+    font-size: 0.88rem;
+  }
+
+  .result-placeholder {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding-top: 0.2rem;
+  }
+
+  .project-card.in-progress {
+    border-style: dashed;
+    border-width: 0.5px;
+    border-color: rgba(220, 220, 220, 0.55);
+  }
+
+  .timeline {
+    width: 100%;
+    margin: 0;
+  }
+
+  .timeline h3 {
+    margin: 0.25rem 0 0.4rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  .timeline p:not(.card-label) {
+    margin: 0;
+    opacity: 0.76;
+  }
+
+  .timeline-middle {
+    color: oklch(var(--p));
+  }
+
+  #hero,
+  #boiboites,
+  .section-nav {
+    font-family: "Fira Sans", "Inter", sans-serif;
+  }
+
+  #hero :global(h1),
+  #boiboites :global(h2),
+  #boiboites :global(h3) {
+    font-family: "Fira Sans", "Inter", sans-serif;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 1rem;
+  }
+
+  .small-note {
+    margin-top: 1rem !important;
+    font-size: 0.88rem;
+  }
+
+  .language-list {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .language-list > div:not(.language-placeholder) {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .level-placeholder,
+  .language-placeholder {
+    color: oklch(var(--bc) / 0.6);
+    font-size: 0.9rem;
+  }
+
+  .bikepacking-content {
+    display: grid;
+    grid-template-columns: minmax(180px, 0.8fr) minmax(0, 2fr);
+    gap: 1.25rem;
+  }
+
+  .bike-photo-placeholder {
+    display: flex;
+    min-height: 220px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    border: 1px dashed oklch(var(--bc) / 0.3);
+    border-radius: 0.5rem;
+    background: rgba(43, 43, 43, 0.2);
+    color: oklch(var(--bc) / 0.65);
+  }
+
+  .bike-photo-placeholder i {
+    font-size: 3rem;
+  }
+
+  .bike-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stats-grid {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .stat-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.9rem;
+    border: 1px solid oklch(var(--bc) / 0.12);
+    border-radius: 0.5rem;
+    background: rgba(43, 43, 43, 0.137);
+  }
+
+  .stat-card span {
+    color: oklch(var(--bc) / 0.65);
+    font-size: 0.83rem;
+  }
+
+  .stat-card strong {
+    font-size: 1.2rem;
+  }
+
+  .interest-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .interest-card {
+    padding: 1.25rem;
+  }
+
+  .interest-card h3 {
+    margin-top: 0.8rem;
+  }
+
+  .contact-copy {
+    margin: 0;
+    opacity: 0.8;
+  }
+
+  .contact-button {
+    align-self: flex-start;
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 1100px) {
+    .project-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .profile-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .interest-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 700px) {
+    #boiboites {
+      width: min(calc(100% - 1rem), 1400px);
+      gap: 0.75rem;
+    }
+
+    #hero {
+      padding: 3rem 0 5rem;
+    }
+
+    .hero-content {
+      padding-inline: 1rem;
+    }
+
+    #skin_container {
+      width: min(72vw, 280px);
+    }
+
+    .section-nav {
+      min-height: 3.5rem;
+      height: auto;
+      bottom: 0.75rem;
+      width: calc(100% - 1rem);
+      padding: 0.25rem;
+      box-sizing: border-box;
+    }
+
+    .section-nav :global(.menu li > a) {
+      height: 2.25rem;
+      padding: 0.5rem 0.65rem;
+    }
+
+    .panel {
+      scroll-margin-top: 1rem;
+    }
+
+    .profile-grid,
+    .project-grid,
+    .skills-grid,
+    .bikepacking-content,
+    .interest-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bike-photo-placeholder {
+      min-height: 180px;
+    }
+
+    .stats-grid {
+      gap: 0.45rem;
+    }
+
+    .stat-card {
+      padding: 0.65rem;
+    }
   }
 </style>
