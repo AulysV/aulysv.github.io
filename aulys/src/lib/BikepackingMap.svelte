@@ -43,7 +43,10 @@
     "#c23b22",
   ];
 
-  function descendants(element: Document | Element, localName: string): Element[] {
+  function descendants(
+    element: Document | Element,
+    localName: string,
+  ): Element[] {
     return Array.from(element.getElementsByTagNameNS("*", localName));
   }
 
@@ -52,7 +55,12 @@
     const lonText = element.getAttribute("lon");
     const lat = latText === null ? Number.NaN : Number(latText);
     const lon = lonText === null ? Number.NaN : Number(lonText);
-    if (!Number.isFinite(lat) || Math.abs(lat) > 90 || !Number.isFinite(lon) || Math.abs(lon) > 180) {
+    if (
+      !Number.isFinite(lat) ||
+      Math.abs(lat) > 90 ||
+      !Number.isFinite(lon) ||
+      Math.abs(lon) > 180
+    ) {
       throw new Error("invalid track point coordinates");
     }
 
@@ -79,7 +87,9 @@
       Math.sin(deltaLat / 2) ** 2 +
       Math.cos(lat1) * Math.cos(lat2) * Math.sin(deltaLon / 2) ** 2;
 
-    return 6371 * 2 * Math.atan2(Math.sqrt(haversine), Math.sqrt(1 - haversine));
+    return (
+      6371 * 2 * Math.atan2(Math.sqrt(haversine), Math.sqrt(1 - haversine))
+    );
   }
 
   function calculateDistance(segments: TrackPoint[][]): number {
@@ -105,9 +115,14 @@
       const windowSize = 5;
       const smoothed = elevations.map((_, index) => {
         const start = Math.max(0, index - Math.floor(windowSize / 2));
-        const end = Math.min(elevations.length, index + Math.ceil(windowSize / 2));
+        const end = Math.min(
+          elevations.length,
+          index + Math.ceil(windowSize / 2),
+        );
         const window = elevations.slice(start, end);
-        return window.reduce((sum, elevation) => sum + elevation, 0) / window.length;
+        return (
+          window.reduce((sum, elevation) => sum + elevation, 0) / window.length
+        );
       });
 
       let referenceElevation = smoothed[0];
@@ -131,13 +146,18 @@
   }
 
   function parseRoute(id: string, contents: string): BikeRoute {
-    const document = new DOMParser().parseFromString(contents, "application/xml");
+    const document = new DOMParser().parseFromString(
+      contents,
+      "application/xml",
+    );
     if (document.getElementsByTagName("parsererror").length > 0) {
       throw new Error("invalid GPX XML");
     }
 
     const name = descendants(document, "name")[0]?.textContent?.trim() || id;
-    const trackSegments = Array.from(document.getElementsByTagNameNS("*", "trkseg"));
+    const trackSegments = Array.from(
+      document.getElementsByTagNameNS("*", "trkseg"),
+    );
     const segments = trackSegments.length
       ? trackSegments.map((segment) =>
           descendants(segment, "trkpt").map(readPoint),
@@ -150,11 +170,16 @@
       throw new Error("fewer than two track points");
     }
 
-    const times = points.flatMap((point) => (point.time === null ? [] : [point.time]));
+    const times = points.flatMap((point) =>
+      point.time === null ? [] : [point.time],
+    );
     const durationSeconds =
       times.length >= 2
         ? (times.reduce((latest, time) => Math.max(latest, time), -Infinity) -
-            times.reduce((earliest, time) => Math.min(earliest, time), Infinity)) /
+            times.reduce(
+              (earliest, time) => Math.min(earliest, time),
+              Infinity,
+            )) /
           1000
         : null;
 
@@ -173,7 +198,9 @@
     const minutes = Math.round(seconds / 60);
     const hours = Math.floor(minutes / 60);
     const remainingMinutes = minutes % 60;
-    return hours ? `${hours} h ${remainingMinutes} min` : `${remainingMinutes} min`;
+    return hours
+      ? `${hours} h ${remainingMinutes} min`
+      : `${remainingMinutes} min`;
   }
 
   function formatDistance(kilometers: number): string {
@@ -191,7 +218,11 @@
     const initialize = async () => {
       const results = await Promise.all(
         Object.entries(gpxFiles).map(async ([path, loadFile]) => {
-          const id = path.split("/").pop()?.replace(/\.gpx$/i, "") ?? path;
+          const id =
+            path
+              .split("/")
+              .pop()
+              ?.replace(/\.gpx$/i, "") ?? path;
           try {
             return { route: parseRoute(id, await loadFile()) };
           } catch (error) {
@@ -201,28 +232,43 @@
           }
         }),
       );
-      routes = results.flatMap((result) => (result.route ? [result.route] : []));
-      fileErrors = results.flatMap((result) => (result.error ? [result.error] : []));
+      routes = results.flatMap((result) =>
+        result.route ? [result.route] : [],
+      );
+      fileErrors = results.flatMap((result) =>
+        result.error ? [result.error] : [],
+      );
 
       totalDistanceKm = routes.length
         ? routes.reduce((total, route) => total + route.distanceKm, 0)
         : null;
       totalElevationGainM =
         routes.length && routes.every((route) => route.elevationGainM !== null)
-        ? routes.reduce((total, route) => total + (route.elevationGainM ?? 0), 0)
-        : null;
-      const timedRoutes = routes.filter((route) => route.durationSeconds !== null);
+          ? routes.reduce(
+              (total, route) => total + (route.elevationGainM ?? 0),
+              0,
+            )
+          : null;
+      const timedRoutes = routes.filter(
+        (route) => route.durationSeconds !== null,
+      );
       totalDurationSeconds = timedRoutes.length
-        ? timedRoutes.reduce((total, route) => total + (route.durationSeconds ?? 0), 0)
+        ? timedRoutes.reduce(
+            (total, route) => total + (route.durationSeconds ?? 0),
+            0,
+          )
         : null;
 
       const leaflet = await import("leaflet");
       if (cancelled) return;
 
-      map = leaflet.map(mapElement, { scrollWheelZoom: false }).setView([46.6, 2.4], 6);
+      map = leaflet
+        .map(mapElement, { scrollWheelZoom: false })
+        .setView([46.6, 2.4], 6);
       leaflet
         .tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+          attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
           maxZoom: 19,
         })
         .addTo(map);
@@ -245,7 +291,8 @@
 
       if (layers.length) {
         const bounds = leaflet.featureGroup(layers).getBounds();
-        if (bounds.isValid()) map.fitBounds(bounds, { padding: [20, 20], maxZoom: 12 });
+        if (bounds.isValid())
+          map.fitBounds(bounds, { padding: [20, 20], maxZoom: 12 });
       }
       map.invalidateSize();
       isLoading = false;
@@ -287,14 +334,24 @@
   <div class="stats-grid" aria-label="Totals calculated from GPX files">
     <div class="stat-card">
       <span>Total distance</span>
-      <strong>{totalDistanceKm === null ? "—" : `${formatDistance(totalDistanceKm)} km`}</strong>
+      <strong
+        >{totalDistanceKm === null
+          ? "—"
+          : `${formatDistance(totalDistanceKm)} km`}</strong
+      >
     </div>
     <div class="stat-card">
       <span>Elevation gain</span>
-      <strong>{totalElevationGainM === null ? "—" : `${Math.round(totalElevationGainM)} m`}</strong>
+      <strong
+        >{totalElevationGainM === null
+          ? "—"
+          : `${Math.round(totalElevationGainM)} m`}</strong
+      >
     </div>
     <div class="stat-card">
-      <span>Elapsed time</span><strong>{formatDuration(totalDurationSeconds)}</strong>
+      <span>Elapsed time</span><strong
+        >{formatDuration(totalDurationSeconds)}</strong
+      >
     </div>
   </div>
 
@@ -311,8 +368,9 @@
     {#if isLoading}
       Loading GPX routes…
     {:else}
-      {routes.length} GPX routes · Elevation gain is smoothed to reduce GPS altitude noise.
-      Duration is elapsed time between the first and last recorded points.
+      {routes.length} GPX files. Elevation gain is smoothed to reduce GPS altitude
+      noise. Duration is elapsed time between the first and last recorded points.
+      Coded with AI help. Doesn't include commuting or other non-bikepacking rides.
     {/if}
   </p>
 
@@ -327,10 +385,17 @@
       <ul class="route-list">
         {#each routes as route, index (route.id)}
           <li>
-            <span class="route-color" style={`--route-color: ${colors[index % colors.length]}`}></span>
+            <span
+              class="route-color"
+              style={`--route-color: ${colors[index % colors.length]}`}
+            ></span>
             <span class="route-name">{route.name}</span>
             <span>{formatDistance(route.distanceKm)} km</span>
-            <span>{route.elevationGainM === null ? "—" : `${Math.round(route.elevationGainM)} m+`}</span>
+            <span
+              >{route.elevationGainM === null
+                ? "—"
+                : `${Math.round(route.elevationGainM)} m+`}</span
+            >
             <span>{formatDuration(route.durationSeconds)}</span>
           </li>
         {/each}

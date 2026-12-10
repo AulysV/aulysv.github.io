@@ -33,6 +33,298 @@
     skinViewer.animation = new skinview3d.IdleAnimation();
     skinViewer.animation.speed = 1;
   });
+
+  onMount(() => {
+    const CONFIG = {
+      username: "Aulys",
+      startTimestamp: Date.UTC(2026, 0, 19) / 1000,
+      limit: 10,
+      pageSize: 1000,
+      maxPages: 10,
+      pollIntervalMs: 30000,
+    };
+
+    const FALLBACK_COVER =
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23888'%3E%3Crect width='24' height='24' fill='%23222'/%3E%3Cpath d='M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z'/%3E%3C/svg%3E";
+    const tracksList = document.getElementById("lb-tracks-list");
+    const tracksStatus = document.getElementById("lb-tracks-status");
+    const nowPlaying = document.getElementById("lb-now-playing");
+    const nowPlayingRow = document.getElementById("lb-now-playing-row");
+
+    if (
+      !(tracksList instanceof HTMLOListElement) ||
+      !(tracksStatus instanceof HTMLElement) ||
+      !(nowPlaying instanceof HTMLElement) ||
+      !(nowPlayingRow instanceof HTMLElement)
+    ) {
+      console.error("Music widget elements are missing from the page.");
+      return;
+    }
+
+    const trackList = tracksList;
+    const statusElement = tracksStatus;
+    const nowPlayingElement = nowPlaying;
+    const nowPlayingTrackRow = nowPlayingRow;
+
+    /**
+     * @typedef {object} MusicTrack
+     * @property {string} title
+     * @property {string} artist
+     * @property {number} [count]
+     * @property {number} [rank]
+     * @property {string} [caa_release_mbid]
+     * @property {string} [caa_id]
+     */
+
+    /** @param {MusicTrack} track */
+    async function getCoverArt(track) {
+      if (track.caa_release_mbid && track.caa_id) {
+        return `https://coverartarchive.org/release/${encodeURIComponent(track.caa_release_mbid)}/${encodeURIComponent(track.caa_id)}-250.jpg`;
+      }
+
+      try {
+        const query = encodeURIComponent(`${track.artist} ${track.title}`);
+        const res = await fetch(
+          `https://itunes.apple.com/search?term=${query}&entity=song&limit=1`,
+        );
+        if (!res.ok) throw new Error(`iTunes returned HTTP ${res.status}`);
+        const data = await res.json();
+        if (data.results && data.results.length > 0) {
+          return data.results[0].artworkUrl100.replace("100x100", "250x250");
+        }
+      } catch (error) {
+        console.warn("Could not load music cover art.", error);
+      }
+
+      return FALLBACK_COVER;
+    }
+
+    /**
+     * @param {MusicTrack} track
+     * @param {string} coverUrl
+     * @param {boolean} [isNowPlaying]
+     */
+    function createTrackRow(track, coverUrl, isNowPlaying = false) {
+      const item = document.createElement("li");
+      item.className = "music-track";
+
+      const rank = document.createElement("span");
+      rank.className = "music-track-rank";
+      rank.textContent = isNowPlaying ? "" : `${track.rank}.`;
+      rank.setAttribute("aria-hidden", "true");
+
+      const coverWrapper = document.createElement("div");
+      coverWrapper.className = "music-cover";
+      const cover = document.createElement("img");
+      cover.alt = `Pochette de ${track.title}`;
+      cover.src = coverUrl;
+      cover.addEventListener(
+        "error",
+        () => {
+          cover.src = FALLBACK_COVER;
+        },
+        { once: true },
+      );
+      coverWrapper.append(cover);
+
+      const details = document.createElement("div");
+      details.className = "music-track-details";
+      const title = document.createElement("div");
+      title.className = "music-track-title";
+      title.textContent = track.title;
+      const artist = document.createElement("div");
+      artist.className = "music-track-artist";
+      artist.textContent = track.artist;
+      details.append(title, artist);
+
+      const actions = document.createElement("div");
+      actions.className = "music-track-actions";
+      if (isNowPlaying) {
+        const badge = document.createElement("span");
+        badge.className = "music-live-badge";
+        badge.textContent = "En cours";
+        actions.append(badge);
+      }
+
+      const searchUrl = new URL("https://music.youtube.com/search");
+      searchUrl.searchParams.set("q", `${track.artist} ${track.title}`);
+      const listenLink = document.createElement("a");
+      listenLink.href = searchUrl.toString();
+      listenLink.target = "_blank";
+      listenLink.rel = "noopener noreferrer";
+      listenLink.className = "music-listen-link";
+      listenLink.title = "Écouter sur YouTube Music";
+      listenLink.setAttribute(
+        "aria-label",
+        `Écouter ${track.title} sur YouTube Music`,
+      );
+      const playIcon = document.createElement("i");
+      playIcon.className = "fa-solid fa-arrow-up-right-from-square";
+      playIcon.setAttribute("aria-hidden", "true");
+      listenLink.append(playIcon);
+      actions.append(listenLink);
+
+      item.append(rank, coverWrapper, details, actions);
+      return item;
+    }
+
+    async function loadTopTracks() {
+      try {
+        /** @type {Map<string, MusicTrack>} */
+        const tracks = new Map();
+        let cursor = CONFIG.startTimestamp;
+        let pageCount = 0;
+        let hasMorePages = false;
+
+        while (pageCount < CONFIG.maxPages) {
+          const url = new URL(
+            `https://api.listenbrainz.org/1/user/${encodeURIComponent(CONFIG.username)}/listens`,
+          );
+          url.searchParams.set("min_ts", String(cursor));
+          url.searchParams.set("count", String(CONFIG.pageSize));
+
+          const res = await fetch(url);
+          if (!res.ok)
+            throw new Error(`ListenBrainz returned HTTP ${res.status}`);
+          const data = await res.json();
+          /** @type {Array<{listened_at?: number; recording_msid?: string; track_metadata?: {track_name?: string; artist_name?: string; mbid_mapping?: {caa_release_mbid?: string; caa_id?: string}}}>} */
+          const listens = data.payload?.listens || [];
+          pageCount += 1;
+
+          if (listens.length === 0) {
+            hasMorePages = false;
+            break;
+          }
+
+          let latestTimestamp = cursor;
+          let oldestTimestamp = Number.POSITIVE_INFINITY;
+          for (const listen of listens) {
+            const timestamp = Number(listen.listened_at);
+            if (!Number.isFinite(timestamp)) continue;
+            latestTimestamp = Math.max(latestTimestamp, timestamp);
+            oldestTimestamp = Math.min(oldestTimestamp, timestamp);
+
+            if (timestamp <= CONFIG.startTimestamp) continue;
+
+            const metadata = listen.track_metadata;
+            const title = metadata?.track_name?.trim();
+            const artist = metadata?.artist_name?.trim();
+            if (!title || !artist) continue;
+
+            const key = `${artist.normalize("NFKC").toLowerCase()}|${title.normalize("NFKC").toLowerCase()}`;
+            const existing = tracks.get(key);
+            if (existing) {
+              existing.count = (existing.count ?? 0) + 1;
+            } else {
+              tracks.set(key, {
+                title,
+                artist,
+                count: 1,
+                caa_release_mbid: metadata?.mbid_mapping?.caa_release_mbid,
+                caa_id: metadata?.mbid_mapping?.caa_id,
+              });
+            }
+          }
+
+          if (
+            oldestTimestamp <= CONFIG.startTimestamp ||
+            listens.length < CONFIG.pageSize ||
+            latestTimestamp <= cursor
+          ) {
+            hasMorePages = false;
+            break;
+          }
+
+          cursor = latestTimestamp;
+          hasMorePages = true;
+        }
+
+        const topTracks = [...tracks.values()]
+          .sort(
+            (a, b) =>
+              (b.count ?? 0) - (a.count ?? 0) ||
+              a.artist.localeCompare(b.artist) ||
+              a.title.localeCompare(b.title),
+          )
+          .slice(0, CONFIG.limit)
+          .map((track, index) => ({ ...track, rank: index + 1 }));
+
+        trackList.replaceChildren();
+        if (topTracks.length === 0) {
+          const emptyMessage = document.createElement("li");
+          emptyMessage.className = "music-message";
+          emptyMessage.textContent =
+            "Aucune écoute trouvée depuis le 19 janvier 2026.";
+          trackList.append(emptyMessage);
+          statusElement.textContent = "Aucune écoute trouvée.";
+          return;
+        }
+
+        const rows = await Promise.all(
+          topTracks.map(async (track) => {
+            const cover = await getCoverArt(track);
+            return createTrackRow(track, cover);
+          }),
+        );
+
+        trackList.replaceChildren(...rows);
+        const capReached = pageCount === CONFIG.maxPages && hasMorePages;
+        statusElement.textContent = capReached
+          ? "Classement partiel : limite de récupération atteinte."
+          : "Top 10 of my most listened to songs from January 2026.";
+      } catch (error) {
+        console.error("Could not load ListenBrainz top tracks.", error);
+        const errorMessage = document.createElement("li");
+        errorMessage.className = "music-message music-message-error";
+        errorMessage.textContent =
+          error instanceof Error && error.message.includes("HTTP")
+            ? `ListenBrainz a répondu avec une erreur (${error.message}).`
+            : "Impossible de joindre ListenBrainz.";
+        trackList.replaceChildren(errorMessage);
+        statusElement.textContent = "Statistiques indisponibles.";
+      }
+    }
+
+    async function checkNowPlaying() {
+      try {
+        const url = `https://api.listenbrainz.org/1/user/${CONFIG.username}/playing-now`;
+        const res = await fetch(url);
+        if (!res.ok)
+          throw new Error(`ListenBrainz returned HTTP ${res.status}`);
+        const data = await res.json();
+        const listens = data.payload?.listens || [];
+
+        if (listens.length === 0) {
+          nowPlayingElement.classList.add("is-hidden");
+          return;
+        }
+
+        const meta = listens[0].track_metadata;
+        const mbidMapping = meta.mbid_mapping || {};
+        const track = {
+          title: meta.track_name,
+          artist: meta.artist_name,
+          caa_release_mbid: mbidMapping.caa_release_mbid,
+          caa_id: mbidMapping.caa_id,
+        };
+
+        const cover = await getCoverArt(track);
+        nowPlayingTrackRow.replaceChildren(createTrackRow(track, cover, true));
+        nowPlayingElement.classList.remove("is-hidden");
+      } catch (error) {
+        console.error("Could not check ListenBrainz now playing.", error);
+        nowPlayingElement.classList.add("is-hidden");
+      }
+    }
+
+    loadTopTracks();
+    checkNowPlaying();
+    const pollTimer = window.setInterval(
+      checkNowPlaying,
+      CONFIG.pollIntervalMs,
+    );
+    return () => window.clearInterval(pollTimer);
+  });
 </script>
 
 <div class="pat-bg"></div>
@@ -339,10 +631,11 @@
         <img src={velo} alt="A bicycle used for bikepacking" />
       </div>
       <div class="bike-details">
-        <h3>Routes, rides & stories</h3>
         <p>
-          A space for bikepacking trips, route maps, GPX tracks, photos and ride
-          stats.
+          During my free time, I take my mountain bike to explore around.
+          Usually, I go on small trips from 2 to 5 days, sleep in campsites or
+          in the wild. I always end up being physically exhausted because of
+          high elevation gains
         </p>
         <BikepackingMap />
       </div>
@@ -373,13 +666,46 @@
     </div>
   </section>
 
+  <section id="music" class="panel card rounded-box">
+    <div id="lb-widget" class="music-widget">
+      <div id="lb-now-playing" class="music-now-playing is-hidden">
+        <p class="music-now-playing-label">
+          <span class="music-live-indicator" aria-hidden="true"></span>
+          En cours d’écoute
+        </p>
+        <ul id="lb-now-playing-row" class="music-track-list"></ul>
+      </div>
+
+      <header class="music-header">
+        <div class="section-heading">
+          <h2><span aria-hidden="true">🎧</span> Music</h2>
+        </div>
+        <a
+          class="music-profile-link"
+          href="https://listenbrainz.org/user/Aulys/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"
+          ></i>
+          Profile on ListenBrainz
+        </a>
+      </header>
+
+      <p id="lb-tracks-status" class="music-status" aria-live="polite">
+        Loading your top tracks…
+      </p>
+
+      <ol id="lb-tracks-list" class="music-track-list">
+        <li class="music-message">Loading tracks…</li>
+      </ol>
+    </div>
+  </section>
+
   <section id="contact" class="panel card rounded-box">
     <div class="section-heading">
       <h2><span aria-hidden="true">✉️</span> Contact</h2>
     </div>
-    <p class="contact-copy">
-      For opportunities, collaborations or just to say hello.
-    </p>
     <a class="btn btn-primary contact-button" href="mailto:contact@aulysv.fr">
       <i class="fa-solid fa-envelope" aria-hidden="true"></i>
       contact@aulysv.fr
@@ -741,6 +1067,168 @@
     margin-top: 1rem;
   }
 
+  .music-widget {
+    min-width: 0;
+  }
+
+  .music-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .music-header h2 {
+    margin-bottom: 0.35rem;
+  }
+
+  .music-profile-link {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.45rem 0;
+    color: oklch(var(--p));
+    font-size: 0.85rem;
+    text-underline-offset: 0.2em;
+  }
+
+  .music-status {
+    margin: 0.25rem 0 0;
+    color: oklch(var(--bc) / 0.75);
+    font-size: 0.88rem;
+  }
+
+  .music-track-list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .music-now-playing {
+    margin-bottom: 1rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid oklch(var(--bc) / 0.12);
+    border-radius: 0.5rem;
+    background: rgba(43, 43, 43, 0.137);
+  }
+
+  .music-now-playing.is-hidden {
+    display: none;
+  }
+
+  .music-now-playing-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.65rem;
+    color: oklch(var(--bc) / 0.7);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .music-live-indicator {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #55b86a;
+  }
+
+  #music :global(.music-track) {
+    display: grid;
+    grid-template-columns: 2rem 3.25rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+    padding: 0.7rem 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background 160ms ease;
+  }
+
+  #music :global(.music-track:hover) {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  #music :global(.music-track-rank) {
+    color: oklch(var(--bc) / 0.5);
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  #music :global(.music-cover img) {
+    display: block;
+    width: 3.25rem;
+    height: 3.25rem;
+    border: 1px solid oklch(var(--bc) / 0.12);
+    border-radius: 0.35rem;
+    object-fit: cover;
+  }
+
+  #music :global(.music-track-details) {
+    min-width: 0;
+  }
+
+  #music :global(.music-track-title) {
+    overflow: hidden;
+    color: oklch(var(--bc));
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #music :global(.music-track-artist) {
+    overflow: hidden;
+    margin-top: 0.2rem;
+    color: oklch(var(--bc) / 0.62);
+    font-size: 0.8rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #music :global(.music-track-actions) {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  #music :global(.music-live-badge) {
+    color: #38854a;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  #music :global(.music-listen-link) {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 1px solid oklch(var(--bc) / 0.18);
+    border-radius: 50%;
+    color: oklch(var(--bc) / 0.75);
+    text-decoration: none;
+    transition: background 160ms ease;
+  }
+
+  #music :global(.music-listen-link:hover) {
+    background: oklch(var(--p) / 0.15);
+    color: oklch(var(--p));
+  }
+
+  #music :global(.music-message) {
+    padding: 0.9rem 0.5rem;
+    color: oklch(var(--bc) / 0.65);
+    font-size: 0.9rem;
+  }
+
+  #music :global(.music-message-error) {
+    color: #c3423f;
+  }
+
   @media (max-width: 1100px) {
     .project-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -808,5 +1296,25 @@
       min-height: 180px;
     }
 
+    .music-header {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    #music :global(.music-track) {
+      grid-template-columns: 1.5rem 2.75rem minmax(0, 1fr);
+      gap: 0.6rem;
+    }
+
+    #music :global(.music-cover img) {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+
+    #music :global(.music-track-actions) {
+      grid-column: 3;
+      justify-content: space-between;
+    }
   }
 </style>
