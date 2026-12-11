@@ -24,6 +24,7 @@
   });
 
   let mapElement: HTMLDivElement;
+  let mapContentElement: HTMLDivElement;
   let isLoading = true;
   let routes: BikeRoute[] = [];
   let fileErrors: string[] = [];
@@ -213,7 +214,6 @@
   onMount(() => {
     let cancelled = false;
     let map: import("leaflet").Map | undefined;
-    let observer: IntersectionObserver | undefined;
 
     const initialize = async () => {
       const results = await Promise.all(
@@ -265,13 +265,22 @@
       map = leaflet
         .map(mapElement, { scrollWheelZoom: false })
         .setView([46.6, 2.4], 6);
-      leaflet
-        .tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      const tileLayer = leaflet.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
           attribution:
             '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
           maxZoom: 19,
-        })
-        .addTo(map);
+        },
+      );
+      const tilesLoaded = new Promise<boolean>((resolve) => {
+        const timeout = window.setTimeout(() => resolve(false), 4500);
+        tileLayer.once("load", () => {
+          window.clearTimeout(timeout);
+          resolve(true);
+        });
+      });
+      tileLayer.addTo(map);
 
       const layers = routes.map((route, index) => {
         const segments = route.segments.map((segment) =>
@@ -295,6 +304,11 @@
           map.fitBounds(bounds, { padding: [20, 20], maxZoom: 12 });
       }
       map.invalidateSize();
+      const didTilesLoad = await tilesLoaded;
+      if (cancelled) return;
+      if (!didTilesLoad) {
+        mapError = "Map tiles are taking too long to load. GPX routes are still available.";
+      }
       isLoading = false;
     };
 
@@ -303,34 +317,24 @@
       isLoading = false;
     };
 
-    const loadWhenVisible = () => {
-      initialize().catch(showLoadError);
-    };
-
-    if ("IntersectionObserver" in window) {
-      observer = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) {
-            observer?.disconnect();
-            loadWhenVisible();
-          }
-        },
-        { rootMargin: "200px" },
-      );
-      observer.observe(mapElement);
-    } else {
-      loadWhenVisible();
-    }
+    initialize()
+      .catch(showLoadError)
+      .finally(() => {
+        mapContentElement.dataset.ready = "true";
+      });
 
     return () => {
       cancelled = true;
-      observer?.disconnect();
       map?.remove();
     };
   });
 </script>
 
-<div class="bikepacking-map-content">
+<div
+  class="bikepacking-map-content"
+  data-page-resource="bikepacking-map"
+  bind:this={mapContentElement}
+>
   <div class="stats-grid" aria-label="Totals calculated from GPX files">
     <div class="stat-card">
       <span>Total distance</span>

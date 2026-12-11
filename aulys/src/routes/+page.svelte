@@ -50,12 +50,14 @@
     const tracksStatus = document.getElementById("lb-tracks-status");
     const nowPlaying = document.getElementById("lb-now-playing");
     const nowPlayingRow = document.getElementById("lb-now-playing-row");
+    const musicWidget = document.getElementById("lb-widget");
 
     if (
       !(tracksList instanceof HTMLOListElement) ||
       !(tracksStatus instanceof HTMLElement) ||
       !(nowPlaying instanceof HTMLElement) ||
-      !(nowPlayingRow instanceof HTMLElement)
+      !(nowPlayingRow instanceof HTMLElement) ||
+      !(musicWidget instanceof HTMLElement)
     ) {
       console.error("Music widget elements are missing from the page.");
       return;
@@ -168,6 +170,14 @@
       return item;
     }
 
+    async function waitForImages(container) {
+      await Promise.all(
+        Array.from(container.querySelectorAll("img"), (image) =>
+          image.decode().catch(() => undefined),
+        ),
+      );
+    }
+
     async function loadTopTracks() {
       try {
         /** @type {Map<string, MusicTrack>} */
@@ -268,6 +278,7 @@
         );
 
         trackList.replaceChildren(...rows);
+        await waitForImages(trackList);
         const capReached = pageCount === CONFIG.maxPages && hasMorePages;
         statusElement.textContent = capReached
           ? "Classement partiel : limite de récupération atteinte."
@@ -311,14 +322,16 @@
         const cover = await getCoverArt(track);
         nowPlayingTrackRow.replaceChildren(createTrackRow(track, cover, true));
         nowPlayingElement.classList.remove("is-hidden");
+        await waitForImages(nowPlayingTrackRow);
       } catch (error) {
         console.error("Could not check ListenBrainz now playing.", error);
         nowPlayingElement.classList.add("is-hidden");
       }
     }
 
-    loadTopTracks();
-    checkNowPlaying();
+    Promise.all([loadTopTracks(), checkNowPlaying()]).then(() => {
+      musicWidget.dataset.ready = "true";
+    });
     const pollTimer = window.setInterval(
       checkNowPlaying,
       CONFIG.pollIntervalMs,
@@ -350,7 +363,7 @@
       <li><a href="#background">Background</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#bikepacking">Bikepacking</a></li>
-      <li><a href="#interests">Interests</a></li>
+      <li><a href="#music">Music</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -628,7 +641,12 @@
     </div>
     <div class="bikepacking-content">
       <div class="bike-photo-placeholder">
-        <img src={velo} alt="A bicycle used for bikepacking" />
+        <img
+          src={velo}
+          alt="A bicycle used for bikepacking"
+          loading="eager"
+          fetchpriority="high"
+        />
       </div>
       <div class="bike-details">
         <p>
@@ -667,7 +685,12 @@
   </section> -->
 
   <section id="music" class="panel card rounded-box">
-    <div id="lb-widget" class="music-widget">
+    <div
+      id="lb-widget"
+      class="music-widget"
+      data-page-resource="music"
+    >
+
       <div id="lb-now-playing" class="music-now-playing is-hidden">
         <p class="music-now-playing-label">
           <span class="music-live-indicator" aria-hidden="true"></span>
@@ -706,10 +729,62 @@
     <div class="section-heading">
       <h2><span aria-hidden="true">✉️</span> Contact</h2>
     </div>
-    <a class="btn btn-primary contact-button" href="mailto:contact@aulysv.fr">
-      <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-      contact@aulysv.fr
-    </a>
+    <p class="contact-intro">
+      A question, an idea, or an opportunity to work together? Get in touch.
+    </p>
+    <div class="contact-links">
+      <a class="contact-card" href="mailto:contact@aulysv.fr">
+        <span class="contact-icon" aria-hidden="true">
+          <i class="fa-solid fa-envelope"></i>
+        </span>
+        <span class="contact-card-copy">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">contact@aulysv.fr</span>
+        </span>
+        <i
+          class="fa-solid fa-arrow-up-right-from-square contact-arrow"
+          aria-hidden="true"
+        ></i>
+      </a>
+      <a
+        class="contact-card"
+        href="https://www.linkedin.com/in/aulys-vinay-03807938a/?locale=en-US"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="View Aulys Vinay's LinkedIn profile"
+      >
+        <span class="contact-icon" aria-hidden="true">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </span>
+        <span class="contact-card-copy">
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-value">Let’s connect professionally</span>
+        </span>
+        <i
+          class="fa-solid fa-arrow-up-right-from-square contact-arrow"
+          aria-hidden="true"
+        ></i>
+      </a>
+      <a
+        class="contact-card"
+        href="https://github.com/AulysV"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="View Aulys Vinay's GitHub profile"
+      >
+        <span class="contact-icon" aria-hidden="true">
+          <i class="fa-brands fa-github"></i>
+        </span>
+        <span class="contact-card-copy">
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value">Explore my projects and code</span>
+        </span>
+        <i
+          class="fa-solid fa-arrow-up-right-from-square contact-arrow"
+          aria-hidden="true"
+        ></i>
+      </a>
+    </div>
   </section>
 </main>
 
@@ -1057,14 +1132,75 @@
     margin-top: 0.8rem;
   }
 
-  .contact-copy {
-    margin: 0;
-    opacity: 0.8;
+  .contact-intro {
+    margin: 0 0 1rem;
+    color: oklch(var(--bc) / 0.75);
   }
 
-  .contact-button {
-    align-self: flex-start;
-    margin-top: 1rem;
+  .contact-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .contact-card {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.65rem;
+    background: rgba(0, 0, 0, 0.12);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      background 160ms ease,
+      border-color 160ms ease,
+      transform 160ms ease;
+  }
+
+  .contact-card:hover {
+    transform: translateY(-2px);
+    border-color: oklch(var(--p) / 0.45);
+    background: rgba(255, 255, 255, 0.045);
+  }
+
+  .contact-icon {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid oklch(var(--p) / 0.25);
+    border-radius: 0.55rem;
+    background: oklch(var(--p) / 0.12);
+    color: oklch(var(--p));
+    font-size: 1.15rem;
+  }
+
+  .contact-card-copy {
+    display: grid;
+    min-width: 0;
+    gap: 0.2rem;
+  }
+
+  .contact-label {
+    font-weight: 700;
+  }
+
+  .contact-value {
+    overflow: hidden;
+    color: oklch(var(--bc) / 0.65);
+    font-size: 0.83rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .contact-arrow {
+    margin-left: auto;
+    color: oklch(var(--bc) / 0.45);
+    font-size: 0.8rem;
   }
 
   .music-widget {
@@ -1110,13 +1246,17 @@
   .music-now-playing {
     margin-bottom: 1rem;
     padding: 0.85rem 1rem;
-    border: 1px solid oklch(var(--bc) / 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 0.5rem;
-    background: rgba(43, 43, 43, 0.137);
+    background: rgba(0, 0, 0, 0.12);
   }
 
   .music-now-playing.is-hidden {
     display: none;
+  }
+
+  #lb-now-playing :global(.music-track) {
+    border-bottom: 0;
   }
 
   .music-now-playing-label {
@@ -1241,6 +1381,10 @@
     .interest-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .contact-links {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   @media (max-width: 700px) {
@@ -1262,17 +1406,7 @@
     }
 
     .section-nav {
-      min-height: 3.5rem;
-      height: auto;
-      bottom: 0.75rem;
-      width: calc(100% - 1rem);
-      padding: 0.25rem;
-      box-sizing: border-box;
-    }
-
-    .section-nav :global(.menu li > a) {
-      height: 2.25rem;
-      padding: 0.5rem 0.65rem;
+      display: none;
     }
 
     .panel {

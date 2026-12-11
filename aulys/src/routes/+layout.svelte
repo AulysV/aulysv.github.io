@@ -15,17 +15,37 @@
   let isLoading = true;
 
   onMount(() => {
-    // Attendre que toutes les ressources de la page soient chargées
-    window.addEventListener("load", () => {
-      isLoading = false;
+    let windowLoaded = document.readyState === "complete";
+    const readyResources = () =>
+      Array.from(
+        document.querySelectorAll<HTMLElement>("[data-page-resource]"),
+      ).every((resource) => resource.dataset.ready === "true");
+    const hideWhenReady = () => {
+      if (windowLoaded && readyResources()) {
+        isLoading = false;
+        observer.disconnect();
+      }
+    };
+    const observer = new MutationObserver(hideWhenReady);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-ready"],
+      subtree: true,
     });
+    const handleWindowLoad = () => {
+      windowLoaded = true;
+      hideWhenReady();
+    };
+    if (!windowLoaded) {
+      window.addEventListener("load", handleWindowLoad, { once: true });
+    }
 
-    // Pour les pages dynamiques, tu peux utiliser une sécurité avec un timeout
-    const maxWaitTime = setTimeout(() => {
-      isLoading = false; // Si ça prend trop de temps, on cache quand même le loader
-    }, 5000);
+    hideWhenReady();
 
-    return () => clearTimeout(maxWaitTime); // Nettoyer le timeout au démontage
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("load", handleWindowLoad);
+    };
   });
 
   let isDrawerOpen = false;
