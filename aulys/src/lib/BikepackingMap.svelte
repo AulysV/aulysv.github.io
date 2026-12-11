@@ -205,10 +205,14 @@
   }
 
   function formatDistance(kilometers: number): string {
-    return kilometers.toLocaleString("fr-FR", {
+    return kilometers.toLocaleString("en-US", {
       maximumFractionDigits: 1,
       minimumFractionDigits: 1,
     });
+  }
+
+  function formatElevation(meters: number): string {
+    return Math.round(meters).toLocaleString("en-US");
   }
 
   onMount(() => {
@@ -301,7 +305,7 @@
       if (layers.length) {
         const bounds = leaflet.featureGroup(layers).getBounds();
         if (bounds.isValid())
-          map.fitBounds(bounds, { padding: [20, 20], maxZoom: 12 });
+          map.fitBounds(bounds, { padding: [28, 28], maxZoom: 14 });
       }
       map.invalidateSize();
       const didTilesLoad = await tilesLoaded;
@@ -350,7 +354,7 @@
       <strong
         >{totalElevationGainM === null
           ? "—"
-          : `${Math.round(totalElevationGainM)} m`}</strong
+          : `${formatElevation(totalElevationGainM)} m`}</strong
       >
     </div>
     <div class="stat-card">
@@ -375,7 +379,8 @@
     {:else}
       {routes.length} GPX files. Elevation gain is smoothed to reduce GPS altitude
       noise. Duration is elapsed time between the first and last recorded points.
-      Coded with AI help. Doesn't include commuting or other non-bikepacking rides.
+      Start and end sections have been trimmed to protect privacy. Coded with AI
+      help. Doesn't include commuting or other non-bikepacking rides.
     {/if}
   </p>
 
@@ -399,7 +404,7 @@
             <span
               >{route.elevationGainM === null
                 ? "—"
-                : `${Math.round(route.elevationGainM)} m+`}</span
+                : `${formatElevation(route.elevationGainM)} m+`}</span
             >
             <span>{formatDuration(route.durationSeconds)}</span>
           </li>

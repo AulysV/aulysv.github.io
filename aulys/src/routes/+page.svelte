@@ -8,6 +8,13 @@
   import velo from "$lib/images/velo.jpg";
   import velo2 from "$lib/images/velo2.jpg";
 
+  const cvFiles = import.meta.glob("$lib/cvwebfr.pdf", {
+    eager: true,
+    import: "default",
+    query: "?url",
+  });
+  const cvUrl = Object.values(cvFiles)[0] ?? "/cvwebfr.pdf";
+
   let greeting = "Bonjour";
   const currentHour = new Date().getHours();
 
@@ -359,11 +366,13 @@
   </div>
   <nav class="section-nav" aria-label="Page sections">
     <ul class="menu menu-horizontal">
+      <li><a href="#opportunities">Looking for</a></li>
       <li><a href="#profile">Profile</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#background">Background</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#bikepacking">Bikepacking</a></li>
+      <li><a href="#interests">Interests</a></li>
       <li><a href="#music">Music</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -371,6 +380,44 @@
 </header>
 
 <main id="boiboites">
+  <section id="opportunities" class="panel card rounded-box">
+    <div class="section-heading">
+      <h2><span aria-hidden="true">🎯</span> What I’m looking for</h2>
+    </div>
+    <div class="opportunity-grid">
+      <article class="subcard card rounded-box">
+        <p class="card-label">Internship opportunities</p>
+        <h3>Applied engineering and data science</h3>
+        <p>
+          I’m looking for an internship in applied machine learning, numerical
+          modelling, or electronics and instrumentation. I’m available in
+          France, elsewhere in Europe, or anywhere in the world.
+        </p>
+        <p>
+          I’m available for a four-month internship from 12 April to 20 August
+          2027, or for a gap-year internship during either semester (S1 or S2)
+          of the 2027–2028 academic year.
+        </p>
+        <a class="link link-primary card-link" href="#contact">
+          Get in touch
+        </a>
+      </article>
+      <article class="subcard card rounded-box">
+        <p class="card-label">Curriculum vitae</p>
+        <h3>CV (PDF)</h3>
+        <p>Download my CV for more details about my experience and skills.</p>
+        <a
+          class="btn btn-primary cv-download"
+          href={cvUrl}
+          download="cvweb.pdf"
+        >
+          <i class="fa-solid fa-download" aria-hidden="true"></i>
+          Download my CV
+        </a>
+      </article>
+    </div>
+  </section>
+
   <section id="profile" class="panel card rounded-box">
     <div class="section-heading">
       <h2><span aria-hidden="true">👤</span> Profile</h2>
@@ -380,52 +427,58 @@
         <p class="card-label">Programme</p>
         <h3>General engineering</h3>
         <p>
-          I am on my fourth year of a five-year master's-level programme at
-          Mines of Albi, in the south of France.
+          I am in my fourth year of a five-year master's-level general
+          engineering programme at Mines Albi (2025–2028), in the south of
+          France. My coursework covers mechanics, thermodynamics, chemistry,
+          numerical computing, production and project management, and
+          innovation.
         </p>
         <p>
-          My two years of preparation class (prépa, bachelors level) in
-          fundamental science, combined with the engineering school curriculum,
-          have provided me with a solid foundation in mathematics, physics,
-          mechanics, and computer science.
+          Before engineering school, two years of preparatory classes in
+          fundamental sciences gave me a solid foundation in mathematics,
+          physics, mechanics, and computer science. I also take university-level
+          physics courses in optics, relativistic mechanics, plasma physics,
+          electronics, filtering, and C programming.
         </p>
       </article>
       <article class="subcard card rounded-box">
         <p class="card-label">Focus</p>
         <h3>Data science & mechanics</h3>
         <p>
-          During my 4th year of engineering school, and especially during my
-          exchange semester at IIT Madras (India), I have been focusing on data
-          science, machine learning, and mechanics.
+          During my fourth year, I spent an exchange semester at IIT Madras in
+          India, ranked #1 engineering institute in the country in the
+          <a
+            class="link link-primary"
+            href="https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html"
+            target="_blank"
+            rel="noopener noreferrer">NIRF 2025 Engineering rankings</a
+          >. This experience deepened my focus on data science, machine
+          learning, and mechanics.
         </p>
         <p>
-          Courses in Machine Learning and Finite Element Analysis at IIT Madras
-          gave me a complementary perspective on data science and mechanics
-          compared tç what I study in France
-        </p>
-      </article>
-      <article class="subcard card rounded-box">
-        <p class="card-label">Courses</p>
-        <h3>IIT Madras, August–December 2026</h3>
-        <p>
-          Machine Learning (PCA, clustering, regression, classification), Finite
-          Element Analysis (Abaqus, MATLAB, Python), General Astrophysics (for
-          personnal fun), and Indian Knowledge Systems leadership.
-        </p>
-        <h3>IMT Mines Albi, 2025–2028</h3>
-        <p>
-          General engineering: mechanics, thermodynamics, chemistry, numerical
-          computing, production and project management, and innovation. Parallel
-          physics courses at University cover optics, relativistic mechanics,
-          plasma physics, electronics, filtering, and C language.
-        </p>
-        <h3>Preparatory Class, 2023–2025</h3>
-        <p>
-          Intensive training in mathematics and physical modeling, developing
-          rigor, reasoning, perseverance, and resilience.
+          At IIT Madras, I studied machine learning (PCA, clustering,
+          regression, and classification), finite element analysis (Abaqus,
+          MATLAB, and Python), general astrophysics, and Indian Knowledge
+          Systems leadership. These courses gave me a complementary perspective
+          to my engineering studies in France.
         </p>
       </article>
     </div>
+  </section>
+
+  <section id="experience" class="panel card rounded-box">
+    <div class="section-heading">
+      <h2><span aria-hidden="true">🧰</span> Experience</h2>
+    </div>
+    <article class="subcard experience-card card rounded-box">
+      <p class="card-label">Industrial internship · February 2026</p>
+      <h3>RATP — RER A electrical maintenance</h3>
+      <p>
+        Worked with overhead-line and low-voltage maintenance teams on the RER
+        A. Gained experience in preventive and corrective maintenance,
+        electrical and railway safety procedures, and night-shift work.
+      </p>
+    </article>
   </section>
 
   <section id="projects" class="panel card rounded-box">
@@ -444,6 +497,12 @@
           I chose to pursue mine on the analog solving of ordinary differential
           equations, using electronic circuits (and LEGOs).
         </p>
+        <div class="project-tags" aria-label="Technologies and topics">
+          <span>Python</span>
+          <span>LEGO</span>
+          <span>Electric circuits</span>
+          <span>Signal sampling</span>
+        </div>
         <a class="link link-primary card-link" href="/tipe">
           Visit the TIPE page
         </a>
@@ -460,6 +519,11 @@
         <p>
           On the test dataset, Perceptron had 98.85% accuracy and Bayes 97.04%.
         </p>
+        <div class="project-tags" aria-label="Technologies and topics">
+          <span>Python</span>
+          <span>NumPy</span>
+          <span>Data preprocessing</span>
+        </div>
         <a
           class="link link-primary card-link"
           href="https://github.com/AulysV/spam"
@@ -479,6 +543,12 @@
           pages and a responsive layout.
         </p>
         <p>This project started as a draft to explore web development.</p>
+        <div class="project-tags" aria-label="Technologies">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+          <span>Svelte</span>
+        </div>
         <a
           class="link link-primary card-link"
           href="https://github.com/AulysV/aulysv.github.io"
@@ -497,6 +567,12 @@
           Exploring NASA's CMAPSS simulated turbofan-engine data to predict
           remaining useful life from sensor readings.
         </p>
+        <div class="project-tags" aria-label="Technologies and topics">
+          <span>Python</span>
+          <span>NumPy</span>
+          <span>Sensor data</span>
+          <span>Predictive maintenance</span>
+        </div>
         <a
           class="link link-primary card-link"
           href="https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data"
@@ -624,7 +700,9 @@
             <span>English</span><span class="level-placeholder">Fluent</span>
           </div>
           <div>
-            <span>Tamil</span><span class="level-placeholder">Fluent</span>
+            <span>Tamil</span><span class="level-placeholder"
+              >Native language</span
+            >
           </div>
           <div>
             <span>German, Arabic</span><span class="level-placeholder"
@@ -661,29 +739,33 @@
     </div>
   </section>
 
-  <!-- <section id="interests" class="panel card rounded-box">
+  <section id="interests" class="panel card rounded-box">
     <div class="section-heading">
-      <h2><span aria-hidden="true">✨</span> Personal interests</h2>
+      <h2><span aria-hidden="true">✨</span> Beyond engineering</h2>
     </div>
     <div class="interest-grid">
       <article class="interest-card card rounded-box">
-        <h3>🎵 Music</h3>
-        <p>Test</p>
+        <h3>🎼 Music</h3>
+        <p>
+          Twelve years of practice on oboe, saxophone, and piano, including
+          musical direction and arranging classical and rock pieces for an
+          ensemble of around ten musicians.
+        </p>
       </article>
       <article class="interest-card card rounded-box">
         <h3>✏️ Drawing</h3>
-        <p>To come</p>
+        <p>A creative practice alongside engineering.</p>
       </article>
       <article class="interest-card card rounded-box">
-        <h3>🌍 Travel</h3>
-        <p>To come</p>
+        <h3>📚 Reading</h3>
+        <p>Exploring ideas and perspectives through reading.</p>
       </article>
       <article class="interest-card card rounded-box">
-        <h3>📷 Photography</h3>
-        <p>To come</p>
+        <h3>💭 Philosophy</h3>
+        <p>An interest in reflecting on ideas and big questions.</p>
       </article>
     </div>
-  </section> -->
+  </section>
 
   <section id="music" class="panel card rounded-box">
     <div id="lb-widget" class="music-widget" data-page-resource="music">
@@ -920,6 +1002,16 @@
     gap: 1rem;
   }
 
+  .opportunity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .project-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -961,6 +1053,20 @@
 
   .project-card .card-label {
     margin: 0;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .cv-download {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    margin-top: auto;
+    text-decoration: none;
   }
 
   .card-link {
@@ -1061,12 +1167,17 @@
     gap: 0.35rem;
   }
 
+  .project-tags span,
   .skill-tags span {
-    padding: 0.15rem 0.5rem;
-    border: 1px solid oklch(var(--bc) / 0.16);
-    border-radius: 9999px;
-    color: oklch(var(--bc) / 0.8);
-    font-size: 0.82rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.65rem;
+    padding: 0.2rem 0.6rem;
+    border: none;
+    border-radius: 0.35rem;
+    background-color: rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.94);
+    font-size: 0.8rem;
     line-height: 1.4;
   }
 
@@ -1249,10 +1360,6 @@
     display: none;
   }
 
-  #lb-now-playing :global(.music-track) {
-    border-bottom: 0;
-  }
-
   .music-now-playing-label {
     display: flex;
     align-items: center;
@@ -1280,6 +1387,10 @@
     padding: 0.7rem 0.5rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     transition: background 160ms ease;
+  }
+
+  #lb-now-playing :global(.music-track) {
+    border-bottom: 0;
   }
 
   #music :global(.music-track:hover) {
@@ -1407,6 +1518,7 @@
       scroll-margin-top: 1rem;
     }
 
+    .opportunity-grid,
     .profile-grid,
     .project-grid,
     .skills-grid,
