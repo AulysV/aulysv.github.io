@@ -307,7 +307,8 @@
       const didTilesLoad = await tilesLoaded;
       if (cancelled) return;
       if (!didTilesLoad) {
-        mapError = "Map tiles are taking too long to load. GPX routes are still available.";
+        mapError =
+          "Map tiles are taking too long to load. GPX routes are still available.";
       }
       isLoading = false;
     };

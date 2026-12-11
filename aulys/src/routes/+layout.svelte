@@ -99,7 +99,7 @@
       </div>
 
       <a href="/"
-        ><button class="btn btn-ghost text-xl lg:text-2xl">Accueil</button></a
+        ><button class="btn btn-ghost text-xl lg:text-2xl">Home</button></a
       >
 
       <div class="hidden flex-none lg:block mx-auto">

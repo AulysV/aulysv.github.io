@@ -170,6 +170,7 @@
       return item;
     }
 
+    /** @param {HTMLElement} container */
     async function waitForImages(container) {
       await Promise.all(
         Array.from(container.querySelectorAll("img"), (image) =>
@@ -685,16 +686,11 @@
   </section> -->
 
   <section id="music" class="panel card rounded-box">
-    <div
-      id="lb-widget"
-      class="music-widget"
-      data-page-resource="music"
-    >
-
+    <div id="lb-widget" class="music-widget" data-page-resource="music">
       <div id="lb-now-playing" class="music-now-playing is-hidden">
         <p class="music-now-playing-label">
           <span class="music-live-indicator" aria-hidden="true"></span>
-          En cours d’écoute
+          Playing right now!
         </p>
         <ul id="lb-now-playing-row" class="music-track-list"></ul>
       </div>
@@ -758,7 +754,6 @@
         </span>
         <span class="contact-card-copy">
           <span class="contact-label">LinkedIn</span>
-          <span class="contact-value">Let’s connect professionally</span>
         </span>
         <i
           class="fa-solid fa-arrow-up-right-from-square contact-arrow"
@@ -777,7 +772,6 @@
         </span>
         <span class="contact-card-copy">
           <span class="contact-label">GitHub</span>
-          <span class="contact-value">Explore my projects and code</span>
         </span>
         <i
           class="fa-solid fa-arrow-up-right-from-square contact-arrow"
