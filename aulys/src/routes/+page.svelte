@@ -8,12 +8,17 @@
   import velo from "$lib/images/velo.jpg";
   import velo2 from "$lib/images/velo2.jpg";
 
-  const cvFiles = import.meta.glob("$lib/cvwebfr.pdf", {
+  const cvFiles = import.meta.glob("$lib/cvweb*.pdf", {
     eager: true,
     import: "default",
     query: "?url",
   });
-  const cvUrl = Object.values(cvFiles)[0] ?? "/cvwebfr.pdf";
+  const cvEnglishUrl =
+    Object.entries(cvFiles).find(([path]) => path.endsWith("cvwebeng.pdf"))?.[1] ??
+    "/cvwebeng.pdf";
+  const cvFrenchUrl =
+    Object.entries(cvFiles).find(([path]) => path.endsWith("cvwebfr.pdf"))?.[1] ??
+    "/cvwebfr.pdf";
 
   let greeting = "Bonjour";
   const currentHour = new Date().getHours();
@@ -406,14 +411,24 @@
         <p class="card-label">Curriculum vitae</p>
         <h3>CV (PDF)</h3>
         <p>Download my CV for more details about my experience and skills.</p>
-        <a
-          class="btn btn-primary cv-download"
-          href={cvUrl}
-          download="cvweb.pdf"
-        >
-          <i class="fa-solid fa-download" aria-hidden="true"></i>
-          Download my CV
-        </a>
+        <div class="cv-downloads">
+          <a
+            class="btn btn-primary cv-download"
+            href={cvEnglishUrl}
+            download="cvwebeng.pdf"
+          >
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
+            English CV
+          </a>
+          <a
+            class="btn btn-primary cv-download"
+            href={cvFrenchUrl}
+            download="cvwebfr.pdf"
+          >
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
+            CV en français
+          </a>
+        </div>
       </article>
     </div>
   </section>
@@ -861,6 +876,16 @@
         ></i>
       </a>
     </div>
+    <div class="cv-preview">
+      <h3>English CV preview</h3>
+      <iframe
+        src={`${cvEnglishUrl}#toolbar=1&navpanes=0&view=FitH`}
+        title="English CV PDF preview"
+        loading="lazy"
+      >
+        <a href={cvEnglishUrl}>Open the English CV PDF</a>
+      </iframe>
+    </div>
   </section>
 </main>
 
@@ -1061,12 +1086,37 @@
     gap: 0.35rem;
   }
 
+  .cv-downloads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: auto;
+  }
+
   .cv-download {
     display: inline-flex;
     width: fit-content;
     align-items: center;
-    margin-top: auto;
+    gap: 0.5rem;
     text-decoration: none;
+  }
+
+  .cv-preview {
+    margin-top: 1.5rem;
+  }
+
+  .cv-preview h3 {
+    margin: 0 0 0.75rem;
+  }
+
+  .cv-preview iframe {
+    display: block;
+    width: 100%;
+    min-height: 32rem;
+    height: min(75vh, 56rem);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.65rem;
+    background: rgba(0, 0, 0, 0.12);
   }
 
   .card-link {
@@ -1525,6 +1575,20 @@
     .bikepacking-content,
     .interest-grid {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cv-downloads {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .cv-download {
+      width: 100%;
+    }
+
+    .cv-preview iframe {
+      min-height: 28rem;
+      height: 70vh;
     }
 
     .technical-skill-row {
