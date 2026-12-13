@@ -13,36 +13,68 @@
   import equation from "$lib/images/equation.svg";
 
   let isLoading = true;
+  let loadingProgress = 0;
+  let displayedProgress = 0;
 
   onMount(() => {
     let windowLoaded = document.readyState === "complete";
-    const readyResources = () =>
-      Array.from(
+    const loadingStartedAt = performance.now();
+    let lastFrameAt = loadingStartedAt;
+    let animationFrame = 0;
+
+    const animateProgress = (timestamp = performance.now()) => {
+      const elapsedProgress = Math.min(
+        95,
+        (timestamp - loadingStartedAt) * 0.008,
+      );
+      const targetProgress = Math.max(loadingProgress, elapsedProgress);
+      const smoothing = Math.min(1, (timestamp - lastFrameAt) * 0.004);
+      displayedProgress += (targetProgress - displayedProgress) * smoothing;
+      lastFrameAt = timestamp;
+
+      if (isLoading) {
+        animationFrame = requestAnimationFrame(animateProgress);
+      }
+    };
+
+    const updateLoadingState = () => {
+      const resources = Array.from(
         document.querySelectorAll<HTMLElement>("[data-page-resource]"),
-      ).every((resource) => resource.dataset.ready === "true");
-    const hideWhenReady = () => {
-      if (windowLoaded && readyResources()) {
+      );
+      const readyResourceCount = resources.filter(
+        (resource) => resource.dataset.ready === "true",
+      ).length;
+      const completedRequirements = Number(windowLoaded) + readyResourceCount;
+      loadingProgress = Math.round(
+        (completedRequirements / (resources.length + 1)) * 100,
+      );
+
+      if (windowLoaded && readyResourceCount === resources.length) {
+        loadingProgress = 100;
         isLoading = false;
         observer.disconnect();
       }
     };
-    const observer = new MutationObserver(hideWhenReady);
+    const observer = new MutationObserver(updateLoadingState);
     observer.observe(document.documentElement, {
+      childList: true,
       attributes: true,
       attributeFilter: ["data-ready"],
       subtree: true,
     });
     const handleWindowLoad = () => {
       windowLoaded = true;
-      hideWhenReady();
+      updateLoadingState();
     };
     if (!windowLoaded) {
       window.addEventListener("load", handleWindowLoad, { once: true });
     }
 
-    hideWhenReady();
+    animationFrame = requestAnimationFrame(animateProgress);
+    updateLoadingState();
 
     return () => {
+      cancelAnimationFrame(animationFrame);
       observer.disconnect();
       window.removeEventListener("load", handleWindowLoad);
     };
@@ -68,6 +100,12 @@
       alt="leminscate equation"
       class="mt-10 max-w-md sm:max-w-sm lg:max-w-lg mx-auto"
     />
+    <progress
+      class="progress w-56 text-white self-center mt-8"
+      value={displayedProgress}
+      max="100"
+      aria-label="Progression du chargement de la page"
+    ></progress>
   </div>
 {/if}
 

@@ -8,17 +8,8 @@
   import velo from "$lib/images/velo.jpg";
   import velo2 from "$lib/images/velo2.jpg";
 
-  const cvFiles = import.meta.glob("$lib/cvweb*.pdf", {
-    eager: true,
-    import: "default",
-    query: "?url",
-  });
-  const cvEnglishUrl =
-    Object.entries(cvFiles).find(([path]) => path.endsWith("cvwebeng.pdf"))?.[1] ??
-    "/cvwebeng.pdf";
-  const cvFrenchUrl =
-    Object.entries(cvFiles).find(([path]) => path.endsWith("cvwebfr.pdf"))?.[1] ??
-    "/cvwebfr.pdf";
+  const cvEnglishUrl = "$lib/cvwebeng";
+  const cvFrenchUrl = "$lib/cvwebfr";
 
   let greeting = "Bonjour";
   const currentHour = new Date().getHours();
