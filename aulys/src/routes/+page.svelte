@@ -4,12 +4,11 @@
   import * as skinview3d from "skinview3d";
   import skin from "$lib/images/skin.png";
   import BikepackingMap from "$lib/BikepackingMap.svelte";
+  import cvEnglishUrl from "$lib/cvwebeng.pdf?url";
+  import cvFrenchUrl from "$lib/cvwebfr.pdf?url";
 
   import velo from "$lib/images/velo.jpg";
   import velo2 from "$lib/images/velo2.jpg";
-
-  const cvEnglishUrl = "$lib/cvwebeng";
-  const cvFrenchUrl = "$lib/cvwebfr";
 
   let greeting = "Bonjour";
   const currentHour = new Date().getHours();
