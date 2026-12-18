@@ -206,11 +206,11 @@
     },
   ];
 
-  let greeting = "Good morning";
+  let greeting = "Bonjour";
   const currentHour = new Date().getHours();
 
   if (currentHour >= 18 || currentHour < 6) {
-    greeting = "Good evening";
+    greeting = "Bonsoir";
   }
 
   onMount(() => {
