@@ -24,7 +24,6 @@
   });
 
   let mapElement: HTMLDivElement;
-  let mapContentElement: HTMLDivElement;
   let isLoading = true;
   let routes: BikeRoute[] = [];
   let fileErrors: string[] = [];
@@ -218,6 +217,7 @@
   onMount(() => {
     let cancelled = false;
     let map: import("leaflet").Map | undefined;
+    let startTimer: number | undefined;
 
     const initialize = async () => {
       const results = await Promise.all(
@@ -322,24 +322,28 @@
       isLoading = false;
     };
 
-    initialize()
-      .catch(showLoadError)
-      .finally(() => {
-        mapContentElement.dataset.ready = "true";
-      });
+    const startLoading = () => {
+      startTimer = window.setTimeout(() => {
+        void initialize().catch(showLoadError);
+      }, 0);
+    };
+
+    if (document.readyState === "complete") {
+      startLoading();
+    } else {
+      window.addEventListener("load", startLoading, { once: true });
+    }
 
     return () => {
       cancelled = true;
+      window.removeEventListener("load", startLoading);
+      if (startTimer !== undefined) window.clearTimeout(startTimer);
       map?.remove();
     };
   });
 </script>
 
-<div
-  class="bikepacking-map-content"
-  data-page-resource="bikepacking-map"
-  bind:this={mapContentElement}
->
+<div class="bikepacking-map-content">
   <div class="stats-grid" aria-label="Totals calculated from GPX files">
     <div class="stat-card">
       <span>Total distance</span>

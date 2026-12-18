@@ -80,13 +80,12 @@
     };
   });
 
-  let isDrawerOpen = false;
 </script>
 
 {#if isLoading}
   <div
     id="loader"
-    class="fixed top-0 left-0 w-svw h-screen z-[99] flex flex-col justify-center"
+    class="fixed top-0 left-0 w-svw h-screen z-[1000] flex flex-col justify-center"
     transition:blur
   >
     <span class="loading loading-infinity self-center ml-auto mr-auto w-44 h-44"
@@ -186,7 +185,7 @@
   <div class="drawer-side z-[98]">
     <label for="my-drawer-3" aria-label="close sidebar" class="drawer-overlay"
     ></label>
-    <ul id="nigga" class="menu min-h-full w-80 p-[2em] dabg">
+    <ul id="drawer-menu" class="menu min-h-full w-80 p-[2em] dabg">
       <!-- Sidebar content here -->
       <p class="text-xl mb-9">Pages présentes pour l'instant :</p>
       <li><a href="/tipe" class="text-xl">TIPE</a></li>
@@ -286,7 +285,7 @@
 
 <footer class="footer dabg items-center bg-base-200 p-10 sm:flex-row flex-col">
   <aside>
-    <p>2027 - Aulys VINAY</p>
+    <p>{new Date().getFullYear()} - Aulys VINAY</p>
   </aside>
   <aside>
     <p>
@@ -359,10 +358,6 @@ footer {
   footer {
     display: flex;
     justify-content: space-between;
-  }
-  footer {
-    display: flex;
-    justify-content: space-between;
     border-top: 3px solid rgba(0, 0, 0, 0.4);
   }
 
@@ -374,36 +369,12 @@ footer {
     position: relative; /* Ensure content is not blurred */
     z-index: 1;
   }
-  .backdrop-blur {
-    --backdrop-blur-color: #0000ff;
-  }
-
-  #svgg {
-    width: 100%;
-    height: fit-content;
-    display: flex;
-    padding: 3em;
-    margin: 3em auto;
-    border-radius: 20px;
-    background: rgba(0, 0, 0, 0.712);
-    justify-content: center;
-  }
-
   #loader {
     background: rgba(26, 26, 26, 0.288);
     backdrop-filter: blur(80px);
   }
 
-  #drop {
-    background: rgba(26, 26, 26, 0.288);
-    backdrop-filter: blur(80px);
-  }
-  #drop a {
-    font-size: large;
-    margin-top: 1em;
-  }
-
-  #nigga {
+  #drawer-menu {
     border-right: 3px solid rgba(0, 0, 0, 0.4);
   }
 </style>

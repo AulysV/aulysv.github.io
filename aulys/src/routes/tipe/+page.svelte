@@ -17,6 +17,7 @@
   import TIPE from "$lib/TIPE0.pdf";
 
   import "katex/dist/katex.min.css";
+  import renderMathInElement from "katex/contrib/auto-render";
   import { onMount } from "svelte";
 
   let eq1 = "$$ i_{1} +i_{2} +i_{3} =i_{c} +i_{R'} $$";
@@ -77,14 +78,16 @@
 
   // Ajoute un espace quand la vue se déplace avec un lien anchor bref moi j'ai compris
 
-  function smoothScroll(event) {
-    event.preventDefault(); // Empêche le comportement par défaut du lien
+  function smoothScroll(event: Event) {
+    if (!(event.currentTarget instanceof HTMLAnchorElement)) return;
+    event.preventDefault();
 
-    const targetId = event.currentTarget.getAttribute("href").substring(1); // Récupère l'ID sans le "#"
+    const targetId = event.currentTarget.hash.substring(1);
     const targetElement = document.getElementById(targetId);
 
     if (targetElement) {
-      const navbarHeight = document.querySelector(".navbar")?.offsetHeight || 0; // Récupère la hauteur de la navbar
+      const navbarHeight =
+        document.querySelector<HTMLElement>(".navbar")?.offsetHeight ?? 0;
       const offset = 20; // Espace supplémentaire après la navbar
 
       window.scrollTo({
@@ -190,7 +193,13 @@
       <input type="checkbox" />
       <h2 class="collapse-title m-3">Transparents</h2>
       <div class="collapse-content px-20">
-        <object data={TIPE} type="application/pdf" width="100%" height="600px">
+        <object
+          data={TIPE}
+          type="application/pdf"
+          width="100%"
+          height="600px"
+          title="TIPE PDF"
+        >
           <p>
             Malheuresement, le PDF viewer n'est pas dispo sur votre
             appareil/navigateur. Testé sous Firefox. Veuillez télécharger le PDF
@@ -217,7 +226,13 @@
       <input type="checkbox" />
       <h2 class="collapse-title m-3">MCOT</h2>
       <div class="collapse-content px-20">
-        <object data={Mcot} type="application/pdf" width="100%" height="600px">
+        <object
+          data={Mcot}
+          type="application/pdf"
+          width="100%"
+          height="600px"
+          title="MCOT PDF"
+        >
           <p>
             Malheuresement, le PDF viewer n'est pas dispo sur votre
             appareil/navigateur. Testé sous Firefox. Veuillez télécharger le PDF
@@ -333,7 +348,7 @@
     <div class="svgg m-10">
       <img
         src={circuit}
-        alt="Image de circuit électrique intégrateur"
+        alt="Circuit électrique intégrateur"
         id="circuit"
       />
     </div>
@@ -414,8 +429,8 @@
     <p>En pratique les cables sont trop longs, donc ça fait une jungle.</p>
 
     <div id="imggg">
-      <img src={circ1} alt="Image circuit 1" />
-      <img src={circ2} alt="Image circuit 2" />
+      <img src={circ1} alt="Circuit intégrateur assemblé, vue 1" />
+      <img src={circ2} alt="Circuit intégrateur assemblé, vue 2" />
     </div>
 
     <h2 id="exploitation">
@@ -683,11 +698,6 @@
     article #imggg > * {
       width: 100%;
     }
-  }
-
-  pre {
-    margin: 0;
-    padding: 0;
   }
 
   ul {

@@ -1,39 +1,260 @@
 <script>
-  import "@fortawesome/fontawesome-free/css/all.min.css";
   import { onMount } from "svelte";
-  import * as skinview3d from "skinview3d";
   import skin from "$lib/images/skin.png";
   import BikepackingMap from "$lib/BikepackingMap.svelte";
   import cvEnglishUrl from "$lib/cvwebeng.pdf?url";
   import cvFrenchUrl from "$lib/cvwebfr.pdf?url";
+  import ImageGallery from "$lib/ImageGallery.svelte";
 
   import velo from "$lib/images/velo.jpg";
-  import velo2 from "$lib/images/velo2.jpg";
 
-  let greeting = "Bonjour";
+  import drawing1 from "$lib/images/draw/20260404_190936.jpg";
+  import drawing1Preview from "$lib/images/draw/min/20260404_190936.jpg";
+  import drawing2 from "$lib/images/draw/20260417_160724~2.jpg";
+  import drawing2Preview from "$lib/images/draw/min/20260417_160724~2.jpg";
+  import drawing3 from "$lib/images/draw/20260617_192949.jpg";
+  import drawing3Preview from "$lib/images/draw/min/20260617_192949.jpg";
+  import drawing4 from "$lib/images/draw/20260831_013116.jpg";
+  import drawing4Preview from "$lib/images/draw/min/20260831_013116.jpg";
+  import drawing5 from "$lib/images/draw/20260901_143445~2.jpg";
+  import drawing5Preview from "$lib/images/draw/min/20260901_143445~2.jpg";
+  import drawing6 from "$lib/images/draw/20260925_001546.jpg";
+  import drawing6Preview from "$lib/images/draw/min/20260925_001546.jpg";
+  import drawing7 from "$lib/images/draw/20261015_205209.jpg";
+  import drawing7Preview from "$lib/images/draw/min/20261015_205209.jpg";
+
+  import photo1 from "$lib/images/box/img (1).jpg";
+  import photo1Preview from "$lib/images/box/min/img (1).jpg";
+  import photo2 from "$lib/images/box/img (2).jpg";
+  import photo2Preview from "$lib/images/box/min/img (2).jpg";
+  import photo3 from "$lib/images/box/img (3).jpg";
+  import photo3Preview from "$lib/images/box/min/img (3).jpg";
+  import photo4 from "$lib/images/box/img (4).jpg";
+  import photo4Preview from "$lib/images/box/min/img (4).jpg";
+  import photo5 from "$lib/images/box/img (5).jpg";
+  import photo5Preview from "$lib/images/box/min/img (5).jpg";
+  import photo6 from "$lib/images/box/img (6).jpg";
+  import photo6Preview from "$lib/images/box/min/img (6).jpg";
+  import photo7 from "$lib/images/box/img (7).jpg";
+  import photo7Preview from "$lib/images/box/min/img (7).jpg";
+  import photo8 from "$lib/images/box/img (8).jpg";
+  import photo8Preview from "$lib/images/box/min/img (8).jpg";
+  import photo9 from "$lib/images/box/img (9).jpg";
+  import photo9Preview from "$lib/images/box/min/img (9).jpg";
+  import photo10 from "$lib/images/box/img (10).jpg";
+  import photo10Preview from "$lib/images/box/min/img (10).jpg";
+  import photo11 from "$lib/images/box/img (11).jpg";
+  import photo11Preview from "$lib/images/box/min/img (11).jpg";
+  import photo12 from "$lib/images/box/img (12).jpg";
+  import photo12Preview from "$lib/images/box/min/img (12).jpg";
+  import photo13 from "$lib/images/box/img (13).jpg";
+  import photo13Preview from "$lib/images/box/min/img (13).jpg";
+  import photo14 from "$lib/images/box/img (14).jpg";
+  import photo14Preview from "$lib/images/box/min/img (14).jpg";
+
+  const drawings = [
+    {
+      src: drawing1,
+      preview: drawing1Preview,
+      caption:
+        "In the Court of the Crimson King from King Crimson (album cover), colour pencils",
+      width: 4080,
+      height: 3060,
+    },
+    {
+      src: drawing2,
+      preview: drawing2Preview,
+      caption: "Aqua by Asia (album cover), colour pencils",
+      width: 2419,
+      height: 2359,
+    },
+    {
+      src: drawing3,
+      preview: drawing3Preview,
+      caption: "My wall of album covers",
+      width: 8160,
+      height: 6120,
+    },
+    {
+      src: drawing4,
+      preview: drawing4Preview,
+      caption: "Rebecca from Cyberpunk Edgerunners (anime), gouache",
+      width: 4592,
+      height: 8160,
+    },
+    {
+      src: drawing5,
+      preview: drawing5Preview,
+      caption: "Wamuu from Jojo's bizarre adventure (japanese anime), gouache",
+      width: 2296,
+      height: 4080,
+    },
+    {
+      src: drawing6,
+      preview: drawing6Preview,
+      caption: "A tarot card from Cyberpunk 2077 (video game), gouache",
+      width: 3060,
+      height: 4080,
+    },
+    {
+      src: drawing7,
+      preview: drawing7Preview,
+      caption: "Another tarot card from Cyberpunk 2077 (video game), gouache",
+      width: 3060,
+      height: 4080,
+    },
+  ];
+
+  const photographs = [
+    {
+      src: photo1,
+      preview: photo1Preview,
+      caption: "Landmannalaugar, Iceland",
+      width: 5120,
+      height: 3840,
+    },
+    {
+      src: photo2,
+      preview: photo2Preview,
+      caption: "Iceland",
+      width: 5120,
+      height: 3840,
+    },
+    {
+      src: photo3,
+      preview: photo3Preview,
+      caption: "Switzerland",
+      width: 5120,
+      height: 3840,
+    },
+    {
+      src: photo4,
+      preview: photo4Preview,
+      caption: "Switzerland",
+      width: 5120,
+      height: 3840,
+    },
+    {
+      src: photo5,
+      preview: photo5Preview,
+      caption: "Iceland",
+      width: 5120,
+      height: 3840,
+    },
+    {
+      src: photo6,
+      preview: photo6Preview,
+      caption: "Iceland",
+      width: 5120,
+      height: 3840,
+    },
+    {
+      src: photo7,
+      preview: photo7Preview,
+      caption: "Switzerland",
+      width: 5120,
+      height: 3840,
+    },
+    {
+      src: photo8,
+      preview: photo8Preview,
+      caption: "Champagne, France",
+      width: 5120,
+      height: 3840,
+    },
+    {
+      src: photo9,
+      preview: photo9Preview,
+      caption: "Rocky limestone peaks above a grassy trail.",
+      width: 5120,
+      height: 3840,
+    },
+    {
+      src: photo10,
+      preview: photo10Preview,
+      caption: "A loaded bike parked beside a garden wall.",
+      width: 2048,
+      height: 1536,
+    },
+    {
+      src: photo11,
+      preview: photo11Preview,
+      caption: "A river winding through a steep green gorge.",
+      width: 5120,
+      height: 3840,
+    },
+    {
+      src: photo12,
+      preview: photo12Preview,
+      caption: "A trail descending toward the Mont Blanc valley.",
+      width: 5120,
+      height: 3840,
+    },
+    {
+      src: photo13,
+      preview: photo13Preview,
+      caption: "Sunset seen through the branches above the sea.",
+      width: 5120,
+      height: 3840,
+    },
+    {
+      src: photo14,
+      preview: photo14Preview,
+      caption: "Clouds drifting through a forested mountain valley.",
+      width: 5120,
+      height: 3840,
+    },
+  ];
+
+  let greeting = "Good morning";
   const currentHour = new Date().getHours();
 
   if (currentHour >= 18 || currentHour < 6) {
-    greeting = "Bonsoir";
+    greeting = "Good evening";
   }
 
   onMount(() => {
     const canvas = document.getElementById("skin_container");
     if (!(canvas instanceof HTMLCanvasElement)) return;
 
-    const skinViewer = new skinview3d.SkinViewer({
-      canvas,
-      width: 400,
-      height: 400,
-      skin,
-    });
+    let disposed = false;
+    /** @type {import("skinview3d").SkinViewer | undefined} */
+    let skinViewer;
+    /** @type {IntersectionObserver} */
+    let observer;
+    observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
 
-    skinViewer.loadCape(null);
-    skinViewer.fov = 60;
-    skinViewer.zoom = 0.8;
-    skinViewer.autoRotate = true;
-    skinViewer.animation = new skinview3d.IdleAnimation();
-    skinViewer.animation.speed = 1;
+      void (async () => {
+        try {
+          const skinview3d = await import("skinview3d");
+          if (disposed) return;
+
+          skinViewer = new skinview3d.SkinViewer({
+            canvas,
+            width: 400,
+            height: 400,
+            skin,
+          });
+          skinViewer.loadCape(null);
+          skinViewer.fov = 60;
+          skinViewer.zoom = 0.8;
+          skinViewer.autoRotate = true;
+          skinViewer.animation = new skinview3d.IdleAnimation();
+          skinViewer.animation.speed = 1;
+        } catch (error) {
+          console.error("Could not initialize the animated avatar.", error);
+        }
+      })();
+    });
+    observer.observe(canvas);
+
+    return () => {
+      disposed = true;
+      observer.disconnect();
+      skinViewer?.dispose();
+    };
   });
 
   onMount(() => {
@@ -332,14 +553,46 @@
       }
     }
 
-    Promise.all([loadTopTracks(), checkNowPlaying()]).then(() => {
-      musicWidget.dataset.ready = "true";
+    let hasLoaded = false;
+    let isWidgetVisible = false;
+    /** @type {number | undefined} */
+    let startTimer;
+    const startLoading = () => {
+      if (hasLoaded) return;
+      hasLoaded = true;
+      void loadTopTracks();
+      void checkNowPlaying();
+    };
+    const observer = new IntersectionObserver((entries) => {
+      isWidgetVisible = entries.some((entry) => entry.isIntersecting);
+      if (isWidgetVisible && hasLoaded) void checkNowPlaying();
     });
-    const pollTimer = window.setInterval(
-      checkNowPlaying,
-      CONFIG.pollIntervalMs,
-    );
-    return () => window.clearInterval(pollTimer);
+    observer.observe(musicWidget);
+
+    const scheduleLoading = () => {
+      startTimer = window.setTimeout(startLoading, 0);
+    };
+    if (document.readyState === "complete") {
+      scheduleLoading();
+    } else {
+      window.addEventListener("load", scheduleLoading, { once: true });
+    }
+
+    const pollTimer = window.setInterval(() => {
+      if (
+        hasLoaded &&
+        isWidgetVisible &&
+        document.visibilityState === "visible"
+      ) {
+        void checkNowPlaying();
+      }
+    }, CONFIG.pollIntervalMs);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("load", scheduleLoading);
+      if (startTimer !== undefined) window.clearTimeout(startTimer);
+      window.clearInterval(pollTimer);
+    };
   });
 </script>
 
@@ -382,11 +635,9 @@
     <div class="opportunity-grid">
       <article class="subcard card rounded-box">
         <p class="card-label">Internship opportunities</p>
-        <h3>Applied engineering and data science</h3>
         <p>
-          I’m looking for an internship in applied machine learning, numerical
-          modelling, or electronics and instrumentation. I’m available in
-          France, elsewhere in Europe, or anywhere in the world.
+          I’m looking for an internship in engineering. I am specialised in
+          mechanical engineering and data science.
         </p>
         <p>
           I’m available for a four-month internship from 12 April to 20 August
@@ -398,9 +649,9 @@
         </a>
       </article>
       <article class="subcard card rounded-box">
-        <p class="card-label">Curriculum vitae</p>
-        <h3>CV (PDF)</h3>
+        <p class="card-label">CV</p>
         <p>Download my CV for more details about my experience and skills.</p>
+        <p>This web version omits some information for privacy.</p>
         <div class="cv-downloads">
           <a
             class="btn btn-primary cv-download"
@@ -473,7 +724,7 @@
 
   <section id="experience" class="panel card rounded-box">
     <div class="section-heading">
-      <h2><span aria-hidden="true">🧰</span> Experience</h2>
+      <h2><span aria-hidden="true">🧰</span>Work experience</h2>
     </div>
     <article class="subcard experience-card card rounded-box">
       <p class="card-label">Industrial internship · February 2026</p>
@@ -728,8 +979,8 @@
         <img
           src={velo}
           alt="A bicycle used for bikepacking"
-          loading="eager"
-          fetchpriority="high"
+          loading="lazy"
+          decoding="async"
         />
       </div>
       <div class="bike-details">
@@ -746,34 +997,49 @@
 
   <section id="interests" class="panel card rounded-box">
     <div class="section-heading">
-      <h2><span aria-hidden="true">✨</span> Beyond engineering</h2>
+      <h2><span aria-hidden="true">✨</span> Other interests</h2>
     </div>
     <div class="interest-grid">
-      <article class="interest-card card rounded-box">
+      <article class="interest-card text-interest-card card rounded-box">
         <h3>🎼 Music</h3>
         <p>
-          Twelve years of practice on oboe, saxophone, and piano, including
-          musical direction and arranging classical and rock pieces for an
-          ensemble of around ten musicians.
+          I like to play the oboe, piano, and saxophone and have around 12 years
+          practice alongside music school experience in France.
+        </p>
+        <p>
+          In my free time, I also like arranging music songs for ensembles
+          (mostly classical and rock songs).
         </p>
       </article>
       <article class="interest-card card rounded-box">
         <h3>✏️ Drawing</h3>
-        <p>A creative practice alongside engineering.</p>
+        <ImageGallery images={drawings} />
       </article>
-      <article class="interest-card card rounded-box">
+      <article class="interest-card text-interest-card card rounded-box">
         <h3>📚 Reading</h3>
-        <p>Exploring ideas and perspectives through reading.</p>
+        <p>
+          When I was younger, I used to enjoy XIXth century french adventure
+          novels. My favourate book is <em>Le Comte de Monte-Cristo</em> by
+          Alexandre Dumas. I also loved reading <em>L'Île Mystérieuse</em> or
+          <em>Cinq Semaines en Ballon</em> by Jules Verne.
+        </p>
+        <p>
+          More recently, I tried other genres. During my exchange semester in
+          India, I read the <em>Mahabharata</em> (the longest poem ever written
+          and one of the greatest epics of ancient India). I read the French
+          adaptation by Jean-Claude Carrière. I am currently reading
+          <em>Il nome della rosa</em> from Umberto Eco.
+        </p>
       </article>
       <article class="interest-card card rounded-box">
-        <h3>💭 Philosophy</h3>
-        <p>An interest in reflecting on ideas and big questions.</p>
+        <h3>📷 Photography</h3>
+        <ImageGallery images={photographs} showCaptions={false} />
       </article>
     </div>
   </section>
 
   <section id="music" class="panel card rounded-box">
-    <div id="lb-widget" class="music-widget" data-page-resource="music">
+    <div id="lb-widget" class="music-widget">
       <div id="lb-now-playing" class="music-now-playing is-hidden">
         <p class="music-now-playing-label">
           <span class="music-live-indicator" aria-hidden="true"></span>
@@ -895,13 +1161,16 @@
   .hero-content {
     width: min(100%, 1100px);
     box-sizing: border-box;
+    min-width: 0;
     padding-inline: 1.5rem;
   }
 
   #skin_container {
     display: block;
-    width: min(100%, 400px);
-    height: auto;
+    width: min(100%, 400px) !important;
+    max-width: 100%;
+    min-width: 0;
+    height: auto !important;
   }
 
   .hero-copy {
@@ -1041,8 +1310,7 @@
   }
 
   .subcard h3,
-  .interest-card h3,
-  .bike-details h3 {
+  .interest-card h3 {
     margin: 0.3rem 0 0.65rem;
     font-size: 1.2rem;
     font-weight: 600;
@@ -1051,8 +1319,11 @@
   .subcard p:not(.card-label),
   .interest-card p,
   .bike-details > p {
-    margin: 0;
     opacity: 0.8;
+  }
+
+  .panel p + p {
+    margin-top: 0.75rem;
   }
 
   .subcard p:not(.card-label) + p:not(.card-label) {
@@ -1064,10 +1335,6 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 0.65rem;
-  }
-
-  .project-card .card-label {
-    margin: 0;
   }
 
   .project-tags {
@@ -1115,43 +1382,10 @@
     text-underline-offset: 0.2em;
   }
 
-  .result-placeholder,
-  .muted-link {
-    color: oklch(var(--bc) / 0.65);
-    font-size: 0.88rem;
-  }
-
-  .result-placeholder {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding-top: 0.2rem;
-  }
-
   .project-card.in-progress {
     border-style: dashed;
     border-width: 0.5px;
     border-color: rgba(220, 220, 220, 0.55);
-  }
-
-  .timeline {
-    width: 100%;
-    margin: 0;
-  }
-
-  .timeline h3 {
-    margin: 0.25rem 0 0.4rem;
-    font-size: 1.2rem;
-    font-weight: 600;
-  }
-
-  .timeline p:not(.card-label) {
-    margin: 0;
-    opacity: 0.76;
-  }
-
-  .timeline-middle {
-    color: oklch(var(--p));
   }
 
   #hero,
@@ -1164,18 +1398,6 @@
   #boiboites :global(h2),
   #boiboites :global(h3) {
     font-family: "Fira Sans", "Inter", sans-serif;
-  }
-
-  .tag-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-    margin-top: 1rem;
-  }
-
-  .small-note {
-    margin-top: 1rem !important;
-    font-size: 0.88rem;
   }
 
   .language-list {
@@ -1221,7 +1443,7 @@
     line-height: 1.4;
   }
 
-  .language-list > div:not(.language-placeholder) {
+  .language-list > div {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
@@ -1229,8 +1451,7 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
 
-  .level-placeholder,
-  .language-placeholder {
+  .level-placeholder {
     color: oklch(var(--bc) / 0.6);
     font-size: 0.9rem;
   }
@@ -1265,12 +1486,36 @@
 
   .interest-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
     gap: 1rem;
   }
 
   .interest-card {
+    display: flex;
+    min-height: 16rem;
+    flex-direction: column;
+    overflow: hidden;
     padding: 1.25rem;
+  }
+
+  .interest-card:nth-child(2),
+  .interest-card:nth-child(4) {
+    contain: size;
+    min-height: 0;
+  }
+
+  .interest-card.text-interest-card {
+    height: auto;
+    overflow: visible;
+  }
+
+  .interest-card :global(.gallery-grid) {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 0.25rem;
   }
 
   .interest-card h3 {
@@ -1547,7 +1792,7 @@
     }
 
     #skin_container {
-      width: min(72vw, 280px);
+      width: min(72vw, 280px) !important;
     }
 
     .section-nav {
@@ -1565,6 +1810,29 @@
     .bikepacking-content,
     .interest-grid {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .interest-grid {
+      grid-auto-rows: auto;
+    }
+
+    .interest-card {
+      position: static;
+      inset: auto;
+      height: auto;
+      overflow: visible;
+    }
+
+    .interest-card:nth-child(2),
+    .interest-card:nth-child(4) {
+      contain: none;
+      min-height: 16rem;
+    }
+
+    .interest-card :global(.gallery-grid) {
+      flex: initial;
+      overflow: visible;
+      padding-right: 0;
     }
 
     .cv-downloads {
